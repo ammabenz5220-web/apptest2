@@ -1,0 +1,2900 @@
+﻿<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>pandaesim</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css"/>
+</head>
+<body>
+  <div class="phone-screen">
+
+    <!-- 스크롤 영역 -->
+    <div class="main-scroll">
+
+    <!-- 헤더 -->
+    <div class="header">
+      <img src="logo.svg" alt="로고" class="logo"/>
+      <div class="header__actions">
+        <!-- 알림 -->
+        <button class="header__btn" aria-label="알림">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+            <path d="M13.73 21a2 2 0 01-3.46 0"/>
+          </svg>
+          <span class="header__badge"></span>
+        </button>
+      </div>
+    </div>
+
+      <!-- 안심+ 배너 버튼 -->
+      <button class="assurance-banner" id="assuranceBtn">
+        <div class="assurance-banner__icon">
+          <div class="assurance-banner__badge">
+            <svg width="17" height="17" viewBox="0 0 20 20" fill="none">
+              <circle cx="10" cy="10" r="10" fill="#00b590"/>
+              <polyline points="5,10 8.5,13.5 15,6.5" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div>
+        <div class="assurance-banner__text">
+          <span class="assurance-banner__title">지원 기기 확인하기</span>
+          <span class="assurance-banner__sub">내 휴대폰에 이심 서비스를 사용할 수 있나요?</span>
+        </div>
+        <svg class="assurance-banner__arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9AA5C0" stroke-width="2.2" stroke-linecap="round"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+
+      <div class="card-grid">
+        <!-- 여행지 eSIM 구매 -->
+        <div class="card card--large" id="esimCardBtn">
+          <p class="card-large__title">eSIM 구매</p>
+          <p class="card-large__sub">떠나실 곳을<br>한눈에 검색해봐요!</p>
+          <img src="panda-character.png" class="card-large__character" alt="">
+        </div>
+
+        <!-- 승무원 전용 -->
+        <div class="card card--text">
+          <span class="card-new-badge">NEW</span>
+          <p class="card__title">승무원 전용</p>
+          <p class="card__sub">20% 혜택 받기!</p>
+          <img src="flight-crew.png" class="card-crew__character" alt="">
+        </div>
+
+        <!-- 내 데이터 확인 카드 (하단) -->
+        <div class="mydata-card-wrap">
+        <div class="card card--text" id="myDataCard">
+          <!-- 기본 상태 (구매 전) -->
+          <div id="myDataEmpty">
+            <button class="mydata-add-btn">+</button>
+            <div class="mydata-shimmer-wrap">
+              <p class="mydata-empty-title">설치 된 eSIM을 여기에 등록해주세요</p>
+              <p class="mydata-empty-sub">내가 사용한 데이터를 한 눈에 볼 수 있어요!</p>
+            </div>
+          </div>
+          <!-- 구매 후 상태 -->
+          <div id="myDataInfo" style="display:none;">
+            <div class="mydata-header">
+              <div class="mydata-flag" id="myDataFlag"></div>
+              <span class="mydata-country" id="myDataCountry">일본 무제한</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#C0C4CC" stroke-width="2.5" stroke-linecap="round"><polyline points="9 18 15 12 9 6"/></svg>
+            </div>
+            <p class="mydata-status" id="myDataStatus">설치 전</p>
+            <p class="mydata-plan" id="myDataPlan">매일 1GB LTE · 1일</p>
+            <div class="mydata-bottom">
+              <button class="mydata-install-btn" id="myDataInstallBtn">설치하기</button>
+            </div>
+          </div>
+          <div class="mydata-shimmer"></div>
+        </div>
+        <div class="mydata-side-boxes">
+          <div class="mydata-side-box"></div>
+          <div class="mydata-side-box"></div>
+        </div>
+        </div><!-- /mydata-card-wrap -->
+
+      </div>
+
+      <!-- 흰색 배너 영역 -->
+      <div class="banner-section">
+
+      <!-- 배너 흰색 띠 -->
+      <div class="banner-bg">
+      <div class="banner-wrap">
+        <div class="banner-track" id="bannerTrack">
+          <!-- 배너 1: Grab -->
+          <div class="banner-slide banner-slide--grab">
+            <div class="banner-slide__inner">
+              <svg class="banner-slide__icon" width="44" height="44" viewBox="0 0 48 48" fill="none">
+                <rect width="48" height="48" rx="10" fill="rgba(0,0,0,0.15)"/>
+                <rect x="10" y="28" width="28" height="12" rx="3" fill="#1a1a1a"/>
+                <rect x="14" y="20" width="20" height="12" rx="3" fill="#1a1a1a"/>
+                <circle cx="16" cy="40" r="3" fill="#444"/>
+                <circle cx="32" cy="40" r="3" fill="#444"/>
+                <rect x="20" y="14" width="8" height="8" rx="2" fill="#1a1a1a"/>
+                <rect x="22" y="22" width="4" height="4" fill="#1a1a1a"/>
+                <rect x="18" y="23" width="3" height="3" rx="1" fill="white" opacity="0.6"/>
+              </svg>
+              <span class="banner-slide__text">Grab으로 동남아 택시 예약!</span>
+            </div>
+          </div>
+          <!-- 배너 2: 돈키호테 -->
+          <div class="banner-slide banner-slide--donki">
+            <div class="banner-slide__inner">
+              <div class="banner-slide__donki-logo">
+                <svg width="44" height="44" viewBox="0 0 44 44" fill="none">
+                  <ellipse cx="22" cy="26" rx="18" ry="14" fill="#003087"/>
+                  <ellipse cx="22" cy="22" rx="14" ry="16" fill="#FFD700"/>
+                  <text x="22" y="28" text-anchor="middle" font-size="10" font-weight="900" fill="#003087">ドン</text>
+                  <ellipse cx="22" cy="12" rx="8" ry="7" fill="#003087"/>
+                  <circle cx="19" cy="11" r="2" fill="white"/>
+                  <circle cx="25" cy="11" r="2" fill="white"/>
+                  <path d="M18 15 Q22 18 26 15" stroke="white" stroke-width="1.5" fill="none"/>
+                </svg>
+              </div>
+              <span class="banner-slide__text banner-slide__text--dark">돈키호테, <span style="color:#ff6f0f;font-weight:800;">최대 7% 혜택</span>을 드려요!</span>
+            </div>
+          </div>
+          <!-- 루프용 복제 -->
+          <div class="banner-slide banner-slide--grab">
+            <div class="banner-slide__inner">
+              <svg class="banner-slide__icon" width="44" height="44" viewBox="0 0 48 48" fill="none">
+                <rect width="48" height="48" rx="10" fill="rgba(0,0,0,0.15)"/>
+                <rect x="10" y="28" width="28" height="12" rx="3" fill="#1a1a1a"/>
+                <rect x="14" y="20" width="20" height="12" rx="3" fill="#1a1a1a"/>
+                <circle cx="16" cy="40" r="3" fill="#444"/>
+                <circle cx="32" cy="40" r="3" fill="#444"/>
+                <rect x="20" y="14" width="8" height="8" rx="2" fill="#1a1a1a"/>
+                <rect x="22" y="22" width="4" height="4" fill="#1a1a1a"/>
+                <rect x="18" y="23" width="3" height="3" rx="1" fill="white" opacity="0.6"/>
+              </svg>
+              <span class="banner-slide__text">Grab으로 동남아 택시 예약!</span>
+            </div>
+          </div>
+        </div>
+        <div class="banner-pager">
+          <span id="bannerCurrent">1</span>/<span id="bannerTotal">2</span>
+        </div>
+      </div><!-- /banner-wrap -->
+      </div><!-- /banner-bg -->
+
+      <!-- 섹션 타이틀 -->
+      <div class="section-title-wrap">
+        <p class="section-title">여행 안심+</p>
+        <p class="section-subtitle">여행 중에 생긴 문제를 모두 해결해드려요</p>
+      </div>
+
+      <!-- 가로 스크롤 카드 4개 -->
+      <div class="hscroll-wrap">
+        <div class="hscroll-track" id="assuranceTrack">
+
+          <!-- 카드 1 -->
+          <div class="hscroll-box" id="assuranceCard1" style="cursor:pointer;">
+            <div class="hscroll-card__icon">
+              <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+                <rect width="40" height="40" rx="12" fill="#FFF0E8"/>
+                <rect x="8" y="10" width="24" height="18" rx="3" fill="#ff6f0f" opacity="0.2"/>
+                <rect x="10" y="12" width="20" height="14" rx="2" fill="#ff6f0f" opacity="0.5"/>
+                <circle cx="28" cy="14" r="5" fill="#ff3b30"/>
+                <text x="28" y="17.5" text-anchor="middle" font-size="7" font-weight="900" fill="white">!</text>
+                <path d="M14 20 Q20 16 26 20" stroke="#ff6f0f" stroke-width="2" fill="none" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <p class="hscroll-card__title">현지에 도착했는데</p>
+            <p class="hscroll-card__sub">데이터가 전혀<br>안 터져요</p>
+          </div>
+
+          <!-- 카드 2 -->
+          <div class="hscroll-box">
+            <div class="hscroll-card__icon">
+              <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+                <rect width="40" height="40" rx="12" fill="#FFF0E8"/>
+                <rect x="10" y="8" width="20" height="24" rx="3" fill="#ff6f0f" opacity="0.25"/>
+                <rect x="13" y="11" width="6" height="6" rx="1" fill="#ff6f0f" opacity="0.7"/>
+                <rect x="21" y="11" width="6" height="6" rx="1" fill="#ff6f0f" opacity="0.7"/>
+                <rect x="13" y="19" width="6" height="6" rx="1" fill="#ff6f0f" opacity="0.7"/>
+                <rect x="21" y="19" width="6" height="6" rx="1" fill="#ff6f0f" opacity="0.7"/>
+                <circle cx="28" cy="13" r="5" fill="#ff3b30"/>
+                <text x="28" y="16.5" text-anchor="middle" font-size="7" font-weight="900" fill="white">!</text>
+              </svg>
+            </div>
+            <p class="hscroll-card__title">QR 코드 설치 중</p>
+            <p class="hscroll-card__sub">오류가<br>발생했어요</p>
+          </div>
+
+          <!-- 카드 3 -->
+          <div class="hscroll-box">
+            <div class="hscroll-card__icon">
+              <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+                <rect width="40" height="40" rx="12" fill="#FFF0E8"/>
+                <rect x="11" y="8" width="18" height="26" rx="3" fill="#ff6f0f" opacity="0.25"/>
+                <rect x="14" y="12" width="12" height="2" rx="1" fill="#ff6f0f" opacity="0.6"/>
+                <rect x="14" y="16" width="12" height="2" rx="1" fill="#ff6f0f" opacity="0.6"/>
+                <rect x="14" y="20" width="8" height="2" rx="1" fill="#ff6f0f" opacity="0.6"/>
+                <circle cx="28" cy="13" r="5" fill="#ff3b30"/>
+                <line x1="26" y1="11" x2="30" y2="15" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+                <line x1="30" y1="11" x2="26" y2="15" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <p class="hscroll-card__title">서비스를 구매했지만</p>
+            <p class="hscroll-card__sub">내 기기에서<br>지원하지 않아요</p>
+          </div>
+
+          <!-- 카드 4 -->
+          <div class="hscroll-box">
+            <div class="hscroll-card__icon">
+              <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+                <rect width="40" height="40" rx="12" fill="#FFF0E8"/>
+                <rect x="9" y="14" width="22" height="16" rx="3" fill="#ff6f0f" opacity="0.25"/>
+                <rect x="14" y="10" width="12" height="6" rx="2" fill="#ff6f0f" opacity="0.4"/>
+                <path d="M16 22 L19 25 L24 19" stroke="#ff6f0f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="28" cy="13" r="5" fill="#ff3b30"/>
+                <text x="28" y="16.5" text-anchor="middle" font-size="7" font-weight="900" fill="white">!</text>
+              </svg>
+            </div>
+            <p class="hscroll-card__title">구매한 상품과 다르게</p>
+            <p class="hscroll-card__sub">데이터 용량이나<br>기간이 달라요</p>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- 텍스트 버튼 2개 -->
+      <div class="sub-links">
+        <button class="sub-link-btn">
+          <span class="sub-link-text">고객센터 연결하기</span>
+        </button>
+        <div class="sub-links__divider"></div>
+        <button class="sub-link-btn">
+          <span class="sub-link-text sub-link-text--point">안심+보상 신청하기</span>
+        </button>
+      </div>
+
+      <!-- 섹션 2: 리스트 카드 3개 -->
+      <div class="list-section">
+        <div class="list-section__header">
+          <p class="list-section__title">내 여행에 딱 맞는 이심</p>
+          <button class="list-more-btn">
+            <span class="list-more-btn__text">더보기</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8B95A1" stroke-width="2" stroke-linecap="round"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+        </div>
+
+        <div class="list-cards" id="recoListCards">
+          <!-- JS로 동적 렌더링 -->
+        </div>
+      </div>
+
+      </div><!-- /banner-section -->
+
+      <!-- 여행 스토리 섹션 -->
+      <div class="story-section">
+        <p class="story-section__title">여행 스토리</p>
+        <div class="story-track">
+          <div class="story-card">
+            <div class="story-card__img" style="background:linear-gradient(135deg,#A8B8F8,#C5B8F8);"></div>
+            <div class="story-card__body">
+              <p class="story-card__title">1분 만에 알아보는 여행 사용 방법</p>
+              <p class="story-card__sub">여행 가이드</p>
+            </div>
+          </div>
+          <div class="story-card">
+            <div class="story-card__img" style="background:linear-gradient(135deg,#F8C8A8,#F8A8C8);"></div>
+            <div class="story-card__body">
+              <p class="story-card__title">1분 만에 알아보는 여행 사용 방법</p>
+              <p class="story-card__sub">여행 가이드</p>
+            </div>
+          </div>
+          <div class="story-card">
+            <div class="story-card__img" style="background:linear-gradient(135deg,#A8F8C8,#A8E8F8);"></div>
+            <div class="story-card__body">
+              <p class="story-card__title">1분 만에 알아보는 여행 사용 방법</p>
+              <p class="story-card__sub">여행 가이드</p>
+            </div>
+          </div>
+          <div class="story-card">
+            <div class="story-card__img" style="background:linear-gradient(135deg,#F8F0A8,#F8C8A8);"></div>
+            <div class="story-card__body">
+              <p class="story-card__title">1분 만에 알아보는 여행 사용 방법</p>
+              <p class="story-card__sub">여행 가이드</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 배경색 구분 영역 -->
+      <div class="bg-gap"></div>
+
+      <!-- 하단 흰색 영역 -->
+      <div class="bottom-white">
+        <p class="bottom-legal">用户协议 · 隐私政策 · 资质信息</p>
+      </div>
+
+    </div><!-- /main-scroll -->
+
+    <!-- 검색 패널 -->
+    <div class="slide-panel" id="searchPanel">
+
+      <!-- ① 헤더 (흰색) -->
+      <div class="sp-header">
+        <p class="sp-header__title">검색</p>
+        <button class="sp-header__close" id="searchPanelClose">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1A1A2E" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <!-- ② 검색창 (흰색 배경 고정) -->
+      <div class="sp-search-wrap">
+        <div class="sp-search-box">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9AA5B4" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input class="sp-search-input" id="countrySearchInput" type="text" placeholder="국가 또는 도시를 검색하세요"/>
+          <button class="sp-search-clear" id="searchClearBtn" style="display:none;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#C4C9D4"/><line x1="15" y1="9" x2="9" y2="15" stroke="white" stroke-width="2" stroke-linecap="round"/><line x1="9" y1="9" x2="15" y2="15" stroke="white" stroke-width="2" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- ③ 탭 2개 (인기국가 / 스토어) — 검색중엔 숨김 -->
+      <div class="sp-tabs" id="spTabs">
+        <button class="sp-tab sp-tab--active" id="spTabPopular" data-tab="popular">인기국가</button>
+        <button class="sp-tab" id="spTabStore" data-tab="store">스토어</button>
+      </div>
+
+      <!-- ④ 스크롤 바디 -->
+      <div class="sp-body">
+
+        <!-- 검색 결과 (입력시 표시) -->
+        <div id="searchResults" style="display:none;">
+          <p class="sp-section-title">이 플랜을 찾으시나요?</p>
+          <div class="search-result-list" id="searchResultList"></div>
+        </div>
+
+        <!-- 기본 화면 -->
+        <div id="searchDefault">
+
+          <!-- ── 배너 (탭 아래 공통) ── -->
+          <div class="sp-banner">
+            <div class="assurance-banner__icon">
+              <div class="assurance-banner__badge">
+                <svg width="17" height="17" viewBox="0 0 20 20" fill="none">
+                  <circle cx="10" cy="10" r="10" fill="#ff6f0f"/>
+                  <text x="10" y="14" text-anchor="middle" font-size="10" font-weight="800" fill="white" font-family="Pretendard,sans-serif">%</text>
+                </svg>
+              </div>
+            </div>
+            <div class="assurance-banner__text">
+              <span class="assurance-banner__title">첫 구매 30% 할인</span>
+              <span class="assurance-banner__sub">지금 바로 eSIM을 구매하고 여행을 시작하세요</span>
+            </div>
+            <svg class="assurance-banner__arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9AA5C0" stroke-width="2.2" stroke-linecap="round"><polyline points="9 18 15 12 9 6"/></svg>
+          </div>
+
+          <!-- 경계선 -->
+          <div class="sp-banner-divider"></div>
+
+          <!-- 흰색 배경 콘텐츠 영역 -->
+          <div class="sp-content-white">
+          <div class="sp-tab-slider">
+          <div class="sp-tab-content" id="spTabContent">
+
+          <!-- ── 인기국가 탭 콘텐츠 ── -->
+          <div id="spContentPopular" class="sp-tab-pane">
+            <!-- 최근 검색 -->
+            <div class="sp-section-header">
+              <p class="sp-section-title">최근 검색</p>
+              <button class="sp-clear-btn" id="recentClearAll" style="display:none;">전체 삭제</button>
+            </div>
+            <div id="recentSearchList">
+              <div class="search-empty"><span>최근 검색한 여행지가 없어요</span></div>
+            </div>
+
+            <!-- 인기국가 그리드 -->
+            <p class="sp-section-title" style="margin-top:20px;">인기국가 플랜</p>
+            <div class="country-grid" style="margin-top:12px;">
+              <div class="country-card" data-name="일본">
+                <div class="country-card__img"><img src="japan.png" style="width:100%;height:100%;object-fit:cover;border-radius:14px;"/></div>
+                <p class="country-card__name">일본</p>
+                <p class="country-card__price">600원~</p>
+                <div class="country-card__badges">
+                  <span class="cbadge cbadge--green">∞ 올데이+</span>
+                  <span class="cbadge cbadge--blue">더블팩</span>
+                </div>
+                <p class="country-card__count">구매 201.1만+</p>
+              </div>
+              <div class="country-card" data-name="태국">
+                <div class="country-card__img"><img src="thailand.png" style="width:100%;height:100%;object-fit:cover;border-radius:14px;"/></div>
+                <p class="country-card__name">태국</p>
+                <p class="country-card__price">700원~</p>
+                <div class="country-card__badges">
+                  <span class="cbadge cbadge--green">∞ 올데이+</span>
+                  <span class="cbadge cbadge--blue">더블팩</span>
+                </div>
+                <p class="country-card__count">구매 51.7만+</p>
+              </div>
+              <div class="country-card" data-name="베트남">
+                <div class="country-card__img"><img src="vietnam.png" style="width:100%;height:100%;object-fit:cover;border-radius:14px;"/></div>
+                <p class="country-card__name">베트남</p>
+                <p class="country-card__price">700원~</p>
+                <div class="country-card__badges">
+                  <span class="cbadge cbadge--green">∞ 올데이+</span>
+                  <span class="cbadge cbadge--blue">더블팩</span>
+                </div>
+                <p class="country-card__count">구매 36.9만+</p>
+              </div>
+              <div class="country-card" data-name="홍콩">
+                <div class="country-card__img"><img src="hongkong.png" style="width:100%;height:100%;object-fit:cover;border-radius:14px;"/></div>
+                <p class="country-card__name">홍콩</p>
+                <p class="country-card__price">800원~</p>
+                <div class="country-card__badges">
+                  <span class="cbadge cbadge--green">올데이</span>
+                  <span class="cbadge cbadge--red">New</span>
+                </div>
+                <p class="country-card__count">구매 14.4만+</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- ── 스토어 탭 콘텐츠 ── -->
+          <div id="spContentStore" class="sp-tab-pane">
+            <p class="sp-section-title" style="margin-bottom:12px;">모든 국가 플랜</p>
+            <div class="store-country-list">
+              <div class="store-country-item" data-name="일본"><div class="store-flag-circle"><img src="https://cdn.jsdelivr.net/gh/HatScripts/circle-flags@latest/flags/jp.svg" alt="일본"/></div><span class="store-country-name">일본</span><span class="store-country-price">600원~</span></div>
+              <div class="store-country-item" data-name="태국"><div class="store-flag-circle"><img src="https://cdn.jsdelivr.net/gh/HatScripts/circle-flags@latest/flags/th.svg" alt="태국"/></div><span class="store-country-name">태국</span><span class="store-country-price">700원~</span></div>
+              <div class="store-country-item" data-name="베트남"><div class="store-flag-circle"><img src="https://cdn.jsdelivr.net/gh/HatScripts/circle-flags@latest/flags/vn.svg" alt="베트남"/></div><span class="store-country-name">베트남</span><span class="store-country-price">700원~</span></div>
+              <div class="store-country-item" data-name="홍콩"><div class="store-flag-circle"><img src="https://cdn.jsdelivr.net/gh/HatScripts/circle-flags@latest/flags/hk.svg" alt="홍콩"/></div><span class="store-country-name">홍콩</span><span class="store-country-price">800원~</span></div>
+              <div class="store-country-item" data-name="싱가포르"><div class="store-flag-circle"><img src="https://cdn.jsdelivr.net/gh/HatScripts/circle-flags@latest/flags/sg.svg" alt="싱가포르"/></div><span class="store-country-name">싱가포르</span><span class="store-country-price">900원~</span></div>
+              <div class="store-country-item" data-name="대만"><div class="store-flag-circle"><img src="https://cdn.jsdelivr.net/gh/HatScripts/circle-flags@latest/flags/tw.svg" alt="대만"/></div><span class="store-country-name">대만</span><span class="store-country-price">750원~</span></div>
+              <div class="store-country-item" data-name="마카오"><div class="store-flag-circle"><img src="https://cdn.jsdelivr.net/gh/HatScripts/circle-flags@latest/flags/mo.svg" alt="마카오"/></div><span class="store-country-name">마카오</span><span class="store-country-price">850원~</span></div>
+              <div class="store-country-item" data-name="필리핀"><div class="store-flag-circle"><img src="https://cdn.jsdelivr.net/gh/HatScripts/circle-flags@latest/flags/ph.svg" alt="필리핀"/></div><span class="store-country-name">필리핀</span><span class="store-country-price">720원~</span></div>
+              <div class="store-country-item" data-name="말레이시아"><div class="store-flag-circle"><img src="https://cdn.jsdelivr.net/gh/HatScripts/circle-flags@latest/flags/my.svg" alt="말레이시아"/></div><span class="store-country-name">말레이시아</span><span class="store-country-price">680원~</span></div>
+              <div class="store-country-item" data-name="인도네시아"><div class="store-flag-circle"><img src="https://cdn.jsdelivr.net/gh/HatScripts/circle-flags@latest/flags/id.svg" alt="인도네시아"/></div><span class="store-country-name">인도네시아</span><span class="store-country-price">690원~</span></div>
+            </div>
+          </div>
+
+          </div><!-- /sp-tab-content -->
+          </div><!-- /sp-tab-slider -->
+          </div><!-- /sp-content-white -->
+        </div><!-- /searchDefault -->
+      </div><!-- /sp-body -->
+    </div><!-- /searchPanel -->
+
+    <!-- 국가 상세 패널 -->
+    <div class="slide-panel" id="countryDetailPanel">
+
+      <!-- 헤더 -->
+      <div class="cdp2-header">
+        <button class="cdp2-header__back" id="countryDetailClose">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1A1A2E" stroke-width="2.5" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <span class="cdp2-header__title" id="cdpHeaderTitle">홍콩 무제한</span>
+        <div class="cdp2-header__right">
+          <button class="cdp2-header__icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1A1A2E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8a2 2 0 002 2h12a2 2 0 002-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
+          </button>
+          <button class="cdp2-header__icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1A1A2E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- 스크롤 콘텐츠 -->
+      <div class="cdp-body">
+        <span id="cdpTitle" style="display:none;"></span>
+
+        <!-- 상단 히어로 영역 -->
+        <div class="cdp2-hero">
+          <div class="cdp2-flag">
+            <img id="cdpFlagImg" src="hongkong.png" style="width:100%;height:100%;object-fit:cover;border-radius:50%;"/>
+          </div>
+          <h2 class="cdp2-name" id="cdpCountryName">홍콩 무제한</h2>
+          <div class="cdp2-badges">
+            <span class="cdp2-badge cdp2-badge--dark">충전가능</span>
+            <span class="cdp2-badge cdp2-badge--teal">연장가능</span>
+          </div>
+          <p class="cdp2-price" id="cdpStartPrice">800원 부터</p>
+        </div>
+
+        <!-- 정보 박스 -->
+        <div class="cdp2-info-box">
+          <div class="cdp2-info-row">
+            <span class="cdp2-info-label">사용가능지역</span>
+            <span class="cdp2-info-value" id="cdpInfoRegion">홍콩</span>
+          </div>
+          <div class="cdp2-info-divider"></div>
+          <div class="cdp2-info-row">
+            <span class="cdp2-info-label">플랜 시작</span>
+            <span class="cdp2-info-value">사용가능지역 도착 시</span>
+          </div>
+          <div class="cdp2-info-divider"></div>
+          <div class="cdp2-info-row">
+            <span class="cdp2-info-label">네트워크망</span>
+            <span class="cdp2-info-value" id="cdpInfoNetwork">China Mobile / SmarTone</span>
+          </div>
+        </div>
+
+        <!-- 탭바 -->
+        <div class="cdp2-tabs">
+          <button class="cdp2-tab cdp2-tab--active" data-tab="features">주요 기능</button>
+          <button class="cdp2-tab" data-tab="guide">사용 가이드</button>
+          <button class="cdp2-tab" data-tab="refund">취소·환불 기준</button>
+        </div>
+
+        <!-- 주요 기능 섹션 -->
+        <div class="cdp2-tab-content" id="cdp2-features">
+          <div class="cdp2-feature">
+            <div class="cdp2-feature__icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+            </div>
+            <div class="cdp2-feature__text">
+              <p class="cdp2-feature__title">데이터 전용 플랜</p>
+              <p class="cdp2-feature__desc">여행에 필수적인 지도검색, 음악, 보이스톡 등을 사용할 수 있는 데이터 전용 플랜이에요.</p>
+            </div>
+          </div>
+          <div class="cdp2-feature__divider"></div>
+          <div class="cdp2-feature">
+            <div class="cdp2-feature__icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <div class="cdp2-feature__text">
+              <p class="cdp2-feature__title">24시간마다 자동 충전</p>
+              <p class="cdp2-feature__desc">사용가능지역에 도착하면 플랜이 바로 시작되고, 24시간마다 고속데이터가 충전돼요.</p>
+            </div>
+          </div>
+          <div class="cdp2-feature__divider"></div>
+          <div class="cdp2-feature">
+            <div class="cdp2-feature__icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            </div>
+            <div class="cdp2-feature__text">
+              <p class="cdp2-feature__title">기간 연장</p>
+              <p class="cdp2-feature__desc">기간을 연장하면 새로 설치하는 과정 없이 쭉 데이터를 추가할 수 있어요.</p>
+            </div>
+          </div>
+          <div class="cdp2-feature__divider"></div>
+          <div class="cdp2-feature">
+            <div class="cdp2-feature__icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+            </div>
+            <div class="cdp2-feature__text">
+              <p class="cdp2-feature__title">데이터 충전</p>
+              <p class="cdp2-feature__desc">데이터가 부족할 경우 앱에서 바로 추가 충전이 가능해요.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 사용 가이드 섹션 -->
+        <div class="cdp2-tab-content" id="cdp2-guide">
+          <p class="cdp2-section-title">사용 가이드</p>
+          <div class="cdp2-guide-card">
+            <p class="cdp2-guide-q">Q.</p>
+            <p class="cdp2-guide-qtitle">여행 전 미리 구매해도 되나요?</p>
+            <p class="cdp2-guide-a">주문한 eSIM은 즉시 제공되며, 구매일로부터 180일 안에 사용하면 돼요.</p>
+          </div>
+          <div class="cdp2-guide-card">
+            <p class="cdp2-guide-q">Q.</p>
+            <p class="cdp2-guide-qtitle">한국 번호로 온 연락, 어떻게 확인하나요?</p>
+            <p class="cdp2-guide-a">한국 회선을 켜두면 나의 한국 번호로 오는 전화와 문자를 확인할 수 있고, 문자에 답장하지 않거나 전화를 받지 않으면 로밍비를 내지 않아요.</p>
+            <button class="cdp2-guide-more">자세히 알아보기</button>
+          </div>
+          <div class="cdp2-guide-card">
+            <p class="cdp2-guide-q">Q.</p>
+            <p class="cdp2-guide-qtitle">eSIM은 어떻게 사용하나요?</p>
+            <p class="cdp2-guide-a">구매한 eSIM은 설치 후 사용할 수 있어요. 인터넷 연결이 안정적인 곳에서 설치해주세요.</p>
+          </div>
+        </div>
+
+        <!-- 취소·환불 섹션 -->
+        <div class="cdp2-tab-content" id="cdp2-refund">
+          <p class="cdp2-section-title">취소·환불 기준</p>
+          <div class="cdp2-refund-box">
+            <ul class="cdp2-refund-list">
+              <li>eSIM을 선물 및 설치하지 않았다면, 상품 수령일로부터 7일 이내에 환불 신청이 가능해요.</li>
+              <li>eSIM의 특성상 설치 후 상품 회수 및 이용 중단이 어렵기 때문에, 이미 설치한 eSIM은 환불할 수 없어요.</li>
+              <li>eSIM 사용 중 오류가 생기면 현지에서 고객센터로 문의해주세요. 사전 확인 없이 귀국 후 환불 요청하는 경우 처리가 불가능해요.</li>
+            </ul>
+          </div>
+        </div>
+
+      </div><!-- /cdp-body -->
+
+      <!-- 고정 하단 버튼 -->
+      <div class="cdp-bottom-bar">
+        <button class="cdp-buy-fixed-btn cdp-buy-fixed-btn--active" id="cdpBuyBtn">800원 부터 구매하기</button>
+      </div>
+    </div><!-- /countryDetailPanel -->
+
+    <!-- 구매 플로우 패널 -->
+    <div class="slide-panel" id="purchasePanel">
+      <!-- 헤더 -->
+      <div class="purch-header">
+        <button class="purch-header__back" id="purchaseClose">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1A1A2E" stroke-width="2.5" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <span class="purch-header__title">구매하기</span>
+        <div style="width:36px;"></div>
+      </div>
+
+      <!-- 스크롤 바디 -->
+      <div class="purch-body">
+
+        <!-- 안내 + 날짜 선택 영역 (선택 후 접힘) -->
+        <div class="purch-intro">
+          <p class="purch-intro__country">홍콩 에서</p>
+          <p class="purch-intro__question" id="purchQuestion">며칠 동안 사용할지 선택해주세요</p>
+        </div>
+
+        <!-- 날짜 선택 카드 (항상 같은 위치 고정) -->
+        <div class="purch-day-card" id="purchDayCard">
+          <!-- 토글 행: 선택 전엔 안내문, 선택 후엔 "N일 동안" 으로 텍스트만 교체 -->
+          <div class="purch-dayinfo-row" id="purchDayInfoBtn">
+            <span class="purch-dayinfo-row__text" id="purchDayInfoText">24시간 기준으로 하루를 계산해요</span>
+            <svg class="purch-dayinfo-row__arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9AA5B4" stroke-width="2.2" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+          <!-- 펼쳐지는 날짜 리스트 -->
+          <div class="purch-daylist-wrap" id="purchDayListWrap">
+            <div class="purch-day-list" id="purchDayList">
+              <button class="purch-day-item" data-day="1">1일</button>
+              <button class="purch-day-item" data-day="2">2일</button>
+              <button class="purch-day-item" data-day="3">3일</button>
+              <button class="purch-day-item" data-day="4">4일</button>
+              <button class="purch-day-item" data-day="5">5일</button>
+              <button class="purch-day-item" data-day="6">6일</button>
+              <button class="purch-day-item" data-day="7">7일</button>
+              <button class="purch-day-item" data-day="10">10일</button>
+              <button class="purch-day-item" data-day="15">15일</button>
+              <button class="purch-day-item" data-day="30">30일</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 데이터 플랜 섹션 (날짜 선택 후 펼쳐짐) -->
+        <div class="purch-data-section" id="purchDataSection">
+          <div class="dp-intro">
+            <p class="dp-intro__title">매일 사용할 고속데이터를 선택해주세요</p>
+            <p class="dp-intro__sub">고속데이터를 다 쓰면 저속으로 연결돼요</p>
+          </div>
+          <div class="dp-plan-list" id="dpPlanList">
+            <div class="dp-plan-card" data-price="5,300" data-label="매일 1GB LTE + 저속 무제한 플랜을">
+              <div class="dp-plan-card__top">
+                <span class="dp-plan-card__gb">1GB</span>
+                <div class="dp-plan-card__prices">
+                  <span class="dp-plan-card__original">6,200원</span>
+                  <span class="dp-plan-card__sale">5,300원</span>
+                </div>
+              </div>
+              <p class="dp-plan-card__desc">짧은 영상을 보거나 사진을 보낼 수 있어요</p>
+            </div>
+            <div class="dp-plan-card" data-price="9,100" data-label="매일 2GB LTE + 저속 무제한 플랜을">
+              <div class="dp-plan-card__top">
+                <span class="dp-plan-card__gb">2GB</span>
+                <div class="dp-plan-card__prices">
+                  <span class="dp-plan-card__original">12,100원</span>
+                  <span class="dp-plan-card__sale">9,100원</span>
+                </div>
+              </div>
+              <p class="dp-plan-card__desc">영상도 보고 SNS도 하기에 충분해요</p>
+            </div>
+            <div class="dp-plan-card" data-price="11,400" data-label="매일 3GB LTE + 저속 무제한 플랜을">
+              <span class="dp-plan-card__best">Best</span>
+              <div class="dp-plan-card__top">
+                <span class="dp-plan-card__gb">3GB</span>
+                <div class="dp-plan-card__prices">
+                  <span class="dp-plan-card__original">17,500원</span>
+                  <span class="dp-plan-card__sale">11,400원</span>
+                </div>
+              </div>
+              <p class="dp-plan-card__desc">잔여량 걱정 없이 자유롭게 사용해요</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 선택된 플랜 표시 -->
+        <div class="purch-day-selected" id="purchPlanSelected">
+          <span class="purch-day-selected__text" id="purchPlanSelectedText"></span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9AA5B4" stroke-width="2.2" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+
+        <!-- 개수 선택 섹션 -->
+        <div class="purch-data-section" id="purchQtySection">
+          <!-- 바깥 타이틀 -->
+          <div class="dp-intro" id="purchQtyIntro">
+            <p class="dp-intro__title">몇 개 구매할지 선택해주세요</p>
+            <p class="dp-intro__sub">구매 후 다른 사람에게 선물할 수 있어요</p>
+          </div>
+          <!-- 카드: 토글 행 + 리스트 -->
+          <div class="purch-day-card">
+            <div class="purch-qty-header" id="purchQtyToggle">
+              <span class="purch-qty-header__label">개수를 선택해주세요</span>
+              <svg class="purch-qty-header__arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9AA5B4" stroke-width="2.2" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </div>
+            <div class="purch-qty-list-wrap" id="purchQtyListWrap">
+              <div class="purch-day-list" id="purchQtyList">
+                <button class="purch-day-item" data-qty="1">1개</button>
+                <button class="purch-day-item" data-qty="2">2개</button>
+                <button class="purch-day-item" data-qty="3">3개</button>
+                <button class="purch-day-item" data-qty="4">4개</button>
+                <button class="purch-day-item" data-qty="5">5개</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 선택된 개수 표시 -->
+        <div class="purch-day-selected" id="purchQtySelected">
+          <span class="purch-day-selected__text" id="purchQtySelectedText"></span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9AA5B4" stroke-width="2.2" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+
+        <!-- 최종 가격 확인 섹션 -->
+        <div class="purch-data-section" id="purchSummarySection">
+          <div class="dp-intro" style="padding-bottom:0;">
+            <p class="dp-intro__title">구매할 거예요</p>
+          </div>
+          <div class="purch-summary-row">
+            <div class="purch-summary-card purch-summary-card--left">
+              <p class="purch-summary-label">주문 금액</p>
+              <p class="purch-summary-original" id="purchOriginalPrice">-</p>
+            </div>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C4C9D4" stroke-width="2" stroke-linecap="round" style="flex-shrink:0;"><polyline points="9 18 15 12 9 6"/></svg>
+            <div class="purch-summary-card purch-summary-card--right">
+              <span class="purch-summary-badge" id="purchDiscountBadge">24% 할인</span>
+              <p class="purch-summary-label">상품 금액</p>
+              <p class="purch-summary-sale" id="purchSalePrice">-</p>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /purch-body -->
+
+      <!-- 하단 버튼 -->
+      <div class="purch-bottom" id="purchBottom">
+        <button class="purch-buy-btn" id="purchBuyBtn" disabled>사용 기간을 선택해주세요</button>
+        <button class="purch-cart-btn" id="purchCartBtn" style="display:none;">장바구니 담기</button>
+      </div>
+    </div><!-- /purchasePanel -->
+
+    <!-- ── 결제 패널 ── -->
+    <div class="slide-panel" id="paymentPanel">
+      <div class="pay-header">
+        <button class="purch-header__back" id="paymentClose">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1A1A2E" stroke-width="2.5" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <span class="purch-header__title">구매하기</span>
+        <div style="width:36px;"></div>
+      </div>
+
+      <div class="pay-body">
+
+        <!-- 담은 플랜 -->
+        <div class="pay-section">
+          <div class="pay-section-header" id="payPlanToggle">
+            <span class="pay-section-title">담은 플랜 <span id="payPlanQty">1</span>개</span>
+            <svg class="pay-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9AA5B4" stroke-width="2.2" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+          <div class="pay-plan-card" id="payPlanCard">
+            <p class="pay-plan-name" id="payPlanName">태국 무제한</p>
+            <div class="pay-plan-row">
+              <span class="pay-plan-desc" id="payPlanDesc">매일 1GB LTE · 15일</span>
+              <span class="pay-plan-qty-badge" id="payPlanQtyBadge">4개</span>
+            </div>
+            <div class="pay-plan-prices">
+              <span class="pay-plan-sale-price" id="payPlanSalePrice">63,600원</span>
+              <span class="pay-plan-orig-price" id="payPlanOrigPrice">78,400원</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="pay-divider"></div>
+
+        <!-- 결제 수단 -->
+        <div class="pay-section">
+          <p class="pay-section-title">결제 수단</p>
+          <button class="pay-method-primary pay-method-primary--active">신용·체크카드</button>
+          <div class="pay-methods-grid">
+            <button class="pay-method-btn">
+              <span style="color:#03C75A;font-weight:800;font-size:13px;">N</span><span style="color:#03C75A;font-weight:700;font-size:13px;">pay</span>
+            </button>
+            <button class="pay-method-btn">
+              <span style="background:#FAE300;padding:2px 6px;border-radius:20px;font-size:12px;font-weight:800;">●pay</span>
+            </button>
+            <button class="pay-method-btn">
+              <span style="color:#0064FF;font-weight:700;font-size:12px;">toss</span><span style="color:#0064FF;font-size:12px;font-weight:400;">pay</span>
+            </button>
+            <button class="pay-method-btn" style="color:#EF3333;font-weight:800;font-size:13px;letter-spacing:-0.5px;">PAYCO</button>
+            <button class="pay-method-btn" style="font-weight:700;font-size:12px;letter-spacing:-0.3px;"><span style="color:#2E2E2E;">SSG</span><span style="color:#EF3333;">PAY.</span></button>
+            <button class="pay-method-btn" style="border:1.5px solid #007BFF;color:#007BFF;font-weight:800;font-size:12px;letter-spacing:1px;">L.PAY</button>
+          </div>
+          <div class="pay-card-info">
+            <div class="pay-card-info-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#e6f0ff"/><text x="12" y="16" text-anchor="middle" font-size="11" font-weight="800" fill="#3366CC">S</text></svg>
+            </div>
+            <span class="pay-card-info-text">신한카드 최대 3개월 무이자 할부</span>
+          </div>
+          <div class="pay-card-select">
+            <span class="pay-card-select-text">카드사 선택</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9AA5B4" stroke-width="2.2" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+          <p class="pay-card-note">삼성 앱카드 · 6만원 이상 결제 시 1,000원 즉시할인</p>
+          <p class="pay-card-note pay-card-note--link">신용카드 무이자 할부 안내 ›</p>
+        </div>
+
+        <div class="pay-divider"></div>
+
+        <!-- 특별 할인 -->
+        <div class="pay-section">
+          <p class="pay-section-title">특별 할인</p>
+          <div class="pay-row">
+            <span class="pay-row-label">다 함께 구매 5% 할인</span>
+            <span class="pay-row-value pay-row-value--green" id="paySpecialDiscount">- 3,100 원</span>
+          </div>
+        </div>
+
+        <div class="pay-divider"></div>
+
+        <!-- 쿠폰 -->
+        <div class="pay-section">
+          <p class="pay-section-title">쿠폰</p>
+          <div class="pay-row">
+            <span class="pay-row-label">할인 금액</span>
+            <span class="pay-row-value pay-row-value--green" id="payCouponDiscount">- 5,000 원</span>
+          </div>
+          <div class="pay-coupon-card">
+            <div class="pay-coupon-info">
+              <span class="pay-coupon-pct">20%</span>
+              <div class="pay-coupon-name">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#9AA5B4" stroke-width="2" stroke-linecap="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-4 0v2"/></svg>
+                <span>플릿 웰컴 쿠폰</span>
+              </div>
+            </div>
+            <button class="pay-coupon-remove">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9AA5B4" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="pay-divider"></div>
+
+        <!-- 결제 금액 -->
+        <div class="pay-section">
+          <p class="pay-section-title">결제 금액</p>
+          <div class="pay-row pay-row--total">
+            <span class="pay-row-label pay-row-label--bold">총 결제 금액</span>
+            <span class="pay-row-value pay-row-value--bold" id="payTotalFinal">55,500원</span>
+          </div>
+          <div class="pay-divider pay-divider--thin"></div>
+          <div class="pay-row">
+            <span class="pay-row-label">주문 금액</span>
+            <span class="pay-row-value" id="payOrderAmt">78,400 원</span>
+          </div>
+          <div class="pay-row">
+            <span class="pay-row-label">상품 할인</span>
+            <span class="pay-row-value pay-row-value--green" id="payProductDiscount">- 14,800 원</span>
+          </div>
+          <div class="pay-row">
+            <span class="pay-row-label">특별 할인</span>
+            <span class="pay-row-value pay-row-value--green" id="paySpecialDiscount2">- 3,100 원</span>
+          </div>
+          <div class="pay-row">
+            <span class="pay-row-label">쿠폰 사용</span>
+            <span class="pay-row-value pay-row-value--green" id="payCouponDiscount2">- 5,000 원</span>
+          </div>
+          <div class="pay-saving-banner">
+            <span class="pay-saving-icon">✨</span>
+            <span id="paySavingText">총 22,900원 할인 받았어요</span>
+          </div>
+        </div>
+
+        <div class="pay-divider"></div>
+
+        <!-- 약관 동의 -->
+        <div class="pay-terms">
+          <div class="pay-terms-row">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#00b590" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+            <span class="pay-terms-text">[필수] 결제 서비스 이용 약관, 개인정보 처리 동의</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#9AA5B4" stroke-width="2.2" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+        </div>
+
+      </div><!-- /pay-body -->
+
+      <!-- 하단 결제 버튼 -->
+      <div class="pay-bottom">
+        <button class="pay-final-btn" id="payFinalBtn">55,500원 결제하기</button>
+      </div>
+    </div><!-- /paymentPanel -->
+
+    <!-- 데이터 플랜 선택 패널 -->
+    <div class="slide-panel" id="dataPlanPanel">
+      <!-- 헤더 -->
+      <div class="purch-header">
+        <button class="purch-header__back" id="dataPlanClose">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1A1A2E" stroke-width="2.5" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <span class="purch-header__title">구매하기</span>
+        <div style="width:36px;"></div>
+      </div>
+
+      <div class="purch-body">
+        <!-- 국가 -->
+        <div class="purch-intro">
+          <p class="purch-intro__country">홍콩 에서</p>
+        </div>
+
+        <!-- 선택된 날짜 드롭다운 -->
+        <div class="dp-day-selector" id="dpDaySelector">
+          <span class="dp-day-selector__text" id="dpDayText">5일 동안</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9AA5B4" stroke-width="2.2" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+
+        <!-- 안내 텍스트 -->
+        <div class="dp-intro">
+          <p class="dp-intro__title">매일 사용할 고속데이터를 선택해주세요</p>
+          <p class="dp-intro__sub">고속데이터를 다 쓰면 저속으로 연결돼요</p>
+        </div>
+
+        <!-- 데이터 플랜 카드 리스트 (dataPlanPanel용, 미사용) -->
+        <div class="dp-plan-list" id="dpPlanList2">
+          <!-- 1GB -->
+          <div class="dp-plan-card" data-price="5,300원">
+            <div class="dp-plan-card__top">
+              <span class="dp-plan-card__gb">1GB</span>
+              <div class="dp-plan-card__prices">
+                <span class="dp-plan-card__original">6,200원</span>
+                <span class="dp-plan-card__sale">5,300원</span>
+              </div>
+            </div>
+            <p class="dp-plan-card__desc">짧은 영상을 보거나 사진을 보낼 수 있어요</p>
+          </div>
+          <!-- 2GB -->
+          <div class="dp-plan-card" data-price="9,100원">
+            <div class="dp-plan-card__top">
+              <span class="dp-plan-card__gb">2GB</span>
+              <div class="dp-plan-card__prices">
+                <span class="dp-plan-card__original">12,100원</span>
+                <span class="dp-plan-card__sale">9,100원</span>
+              </div>
+            </div>
+            <p class="dp-plan-card__desc">영상도 보고 SNS도 하기에 충분해요</p>
+          </div>
+          <!-- 3GB Best -->
+          <div class="dp-plan-card" data-price="11,400원">
+            <span class="dp-plan-card__best">Best</span>
+            <div class="dp-plan-card__top">
+              <span class="dp-plan-card__gb">3GB</span>
+              <div class="dp-plan-card__prices">
+                <span class="dp-plan-card__original">17,500원</span>
+                <span class="dp-plan-card__sale">11,400원</span>
+              </div>
+            </div>
+            <p class="dp-plan-card__desc">잔여량 걱정 없이 자유롭게 사용해요</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 하단 버튼 -->
+      <div class="purch-bottom">
+        <button class="purch-buy-btn" id="dpBuyBtn" disabled>고속데이터를 선택해주세요</button>
+      </div>
+    </div><!-- /dataPlanPanel -->
+
+    <!-- 슬라이드 패널 오버레이 -->
+    <div class="panel-overlay" id="panelOverlay"></div>
+
+    <!-- 슬라이드 패널 -->
+    <div class="slide-panel" id="slidePanel">
+      <!-- 기본 화면: 기종 선택 -->
+      <div class="device-sheet" id="deviceSheet">
+        <div class="device-sheet__handle"></div>
+        <p class="device-sheet__title">어떤 기종의 휴대폰인가요?</p>
+
+        <!-- 선택 + 다음 버튼 -->
+        <div class="ds-select-wrap" id="dsSelectWrap">
+          <div class="device-sheet__select" id="deviceSelectRow">
+            <span class="device-sheet__select-text" id="deviceSelectText">리스트에서 선택해주세요</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9AA5C0" stroke-width="2.2" stroke-linecap="round"><polyline points="9 18 15 12 9 6"/></svg>
+          </div>
+          <button class="device-sheet__next" id="deviceNextBtn">다음</button>
+        </div>
+
+        <!-- 인라인 로딩 -->
+        <div class="ds-loading" id="dsLoading">
+          <div class="spinner"></div>
+        </div>
+
+        <!-- 체크 결과 + 다음 질문 (지원 O) -->
+        <div class="ds-result" id="dsResult">
+          <div class="ds-check-row">
+            <svg class="ds-check-svg" viewBox="0 0 28 22" width="12" height="10" fill="none">
+              <polyline class="ds-check-stroke" points="2,12 10,20 26,2" stroke="#00b590" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span class="ds-check-text">eSIM이 지원되는 기기에요</span>
+          </div>
+          <div class="ds-question-wrap">
+            <p class="ds-question">중국, 홍콩, 마카오에서 구입하셨나요?</p>
+
+            <!-- 2단계 로딩 (아니오 클릭 후, 질문 바로 아래) -->
+            <div class="ds-loading ds-loading2" id="dsLoading2">
+              <div class="spinner"></div>
+            </div>
+
+            <!-- 2단계 체크 결과 (로딩 완료 후, 질문 바로 아래) -->
+            <div class="ds-result2" id="dsResult2">
+              <div class="ds-check-row">
+                <svg class="ds-check-svg2" viewBox="0 0 28 22" width="12" height="10" fill="none">
+                  <polyline class="ds-check-stroke2" points="2,12 10,20 26,2" stroke="#00b590" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span class="ds-check-text2">완벽해요! eSIM을 사용할 수 있어요 🎉</span>
+              </div>
+            </div>
+
+            <div class="ds-answer-btns" id="dsAnswerBtns">
+              <button class="ds-ans-btn ds-ans-btn--dark" id="dsNoBtn">아니오</button>
+              <button class="ds-ans-btn ds-ans-btn--light" id="dsResetBtn">네</button>
+            </div>
+          </div>
+
+          <!-- 팁 (완벽해요 이후 등장) -->
+          <div class="ds-tip" id="dsTip">
+            <div class="ds-tip__header">
+              <svg class="ds-tip__svg" viewBox="0 0 20 20" width="13" height="13" fill="none">
+                <circle class="ds-tip__circle" cx="10" cy="10" r="8" stroke="#9AA5C0" stroke-width="2" stroke-linecap="round"/>
+                <line class="ds-tip__excl-line" x1="10" y1="6" x2="10" y2="11.5" stroke="#9AA5C0" stroke-width="2" stroke-linecap="round"/>
+                <circle class="ds-tip__excl-dot" cx="10" cy="14.5" r="1" fill="#9AA5C0"/>
+              </svg>
+              <p class="ds-tip__title">위 요건을 충족해도 eSIM을 설치할 수 없다면?</p>
+            </div>
+            <div class="ds-tip__body">
+              <p class="ds-tip__desc">이동 통신사 잠금이 걸려있을 수 있어요</p>
+              <p class="ds-tip__desc">이 경우 사용하는 통신사를 통해 해제할 수 있어요</p>
+              <p class="ds-tip__desc">대부분의 휴대폰은 걸려있지 않으니 안심하세요.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 구매 버튼 (팁 이후 등장) -->
+        <button class="ds-buy-btn" id="dsBuyBtn">eSIM 구매하러 가기</button>
+
+        <!-- X 결과 (지원 X) -->
+        <div class="ds-result" id="dsResultFail">
+          <div class="ds-check-row">
+            <svg class="ds-x-svg" viewBox="0 0 20 20" width="12" height="12" fill="none">
+              <line class="ds-x-line1" x1="3" y1="3" x2="17" y2="17" stroke="#ff6f0f" stroke-width="3" stroke-linecap="round"/>
+              <line class="ds-x-line2" x1="17" y1="3" x2="3" y2="17" stroke="#ff6f0f" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+            <span class="ds-fail-text">아쉽게도 eSIM을 지원하지 않아요</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 모델 리스트 패널 (오른쪽에서 슬라이드인) -->
+      <div class="model-list-panel" id="modelListPanel">
+        <div class="model-list-panel__header">
+          <button class="model-list-panel__close" id="modelListClose">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1A1A2E" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+          <p class="model-list-panel__title">휴대폰 모델 선택</p>
+          <div style="width:28px"></div>
+        </div>
+        <div class="model-list-panel__body">
+          <div class="model-item">갤럭시 Z 폴드 7</div>
+          <div class="model-item">갤럭시 Z 폴드 6</div>
+          <div class="model-item">갤럭시 Z 폴드 5</div>
+          <div class="model-item">갤럭시 Z 폴드 4</div>
+          <div class="model-item">갤럭시 Z 폴드 3</div>
+          <div class="model-item">갤럭시 Z 폴드 2</div>
+          <div class="model-item">갤럭시 Z 폴드</div>
+          <div class="model-item">갤럭시 퀀텀 6</div>
+          <div class="model-item">갤럭시 퀀텀 5</div>
+          <div class="model-item">갤럭시 퀀텀 4</div>
+          <div class="model-item">갤럭시 A35 5G</div>
+          <div class="model-item">그외 갤럭시 A 시리즈</div>
+          <div class="model-item">갤럭시 노트 시리즈</div>
+          <div class="model-item">이외의 갤럭시 모델</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 하단 탭바 -->
+    <div class="tab-bar">
+      <!-- 홈 -->
+      <button class="tab-btn tab-btn--active" id="tabHome">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 9.5L12 3l9 6.5V20a1 1 0 01-1 1H4a1 1 0 01-1-1V9.5z"/>
+          <polyline points="9 21 9 12 15 12 15 21"/>
+        </svg>
+        <span>홈</span>
+      </button>
+      <!-- 스토어 -->
+      <button class="tab-btn" id="tabStore">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/>
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <path d="M16 10a4 4 0 01-8 0"/>
+        </svg>
+        <span>스토어</span>
+      </button>
+      <!-- 마이 eSIM -->
+      <button class="tab-btn" id="tabMyEsim" style="position:relative;">
+        <span class="tab-badge" id="myEsimBadgeDot" style="display:none;"></span>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="5" y="2" width="14" height="20" rx="2"/>
+          <path d="M15 2v5h-4L9 9v2h6v2H9v2h6v2H9v3"/>
+        </svg>
+        <span>마이 eSIM</span>
+      </button>
+      <!-- 전체 -->
+      <button class="tab-btn" id="tabAll">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="1"/><circle cx="12" cy="5" r="1"/><circle cx="12" cy="19" r="1"/>
+        </svg>
+        <span>전체</span>
+      </button>
+    </div>
+
+    <!-- 스토어 패널 -->
+    <div class="store-panel" id="storePanel">
+
+      <!-- 헤더 -->
+      <div class="store-header">
+        <div class="store-header__left">
+          <span class="store-header__title">스토어</span>
+          <span class="store-header__badge">구매 시 2% 적립</span>
+        </div>
+        <div class="store-header__bag">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1A1A2E" stroke-width="2" stroke-linecap="round"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+          <span class="store-header__dot"></span>
+        </div>
+      </div>
+
+      <!-- 검색바 -->
+      <div class="store-search-wrap">
+        <div class="store-search-box" id="storeSearchBtn" style="cursor:pointer;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9AA5B4" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <span class="store-search-placeholder">국가 또는 도시를 검색하세요</span>
+        </div>
+      </div>
+
+      <!-- 일반/항공인 탭 -->
+      <div class="store-type-tabs">
+        <button class="store-type-tab store-type-tab--active">일반</button>
+        <button class="store-type-tab store-type-tab--dim">항공인 전용</button>
+      </div>
+
+      <!-- 스크롤 바디 -->
+      <div class="store-body">
+
+        <!-- 이벤트 배너 -->
+        <div class="store-event-banner">
+          <div class="store-event-banner__text">
+            <p class="store-event-banner__title">앱리뷰 남기고, 3천원 쿠폰 받자!</p>
+            <p class="store-event-banner__sub">참여한 모든 분께 혜택을 드려요</p>
+          </div>
+          <span class="store-event-banner__emoji">✏️💰</span>
+        </div>
+
+        <!-- 인기국가 플랜 -->
+        <div class="store-section">
+          <p class="store-section__title">인기국가 플랜</p>
+          <p class="store-section__sub">현재 많이 구매하는 플랜을 모았어요</p>
+          <div class="store-country-list">
+            <div class="store-country-item"><div class="store-flag-circle"><img src="https://cdn.jsdelivr.net/gh/HatScripts/circle-flags@latest/flags/jp.svg" alt="일본"/></div><span class="store-country-name">일본</span><span class="store-country-price">1,500원부터</span></div>
+            <div class="store-country-item"><div class="store-flag-circle"><img src="https://cdn.jsdelivr.net/gh/HatScripts/circle-flags@latest/flags/vn.svg" alt="베트남"/></div><span class="store-country-name">베트남</span><span class="store-country-price">2,100원부터</span></div>
+            <div class="store-country-item"><div class="store-flag-circle"><img src="https://cdn.jsdelivr.net/gh/HatScripts/circle-flags@latest/flags/cn.svg" alt="중국"/></div><span class="store-country-name">중국</span><span class="store-country-price">1,200원부터</span></div>
+            <div class="store-country-item"><div class="store-flag-circle"><img src="https://cdn.jsdelivr.net/gh/HatScripts/circle-flags@latest/flags/th.svg" alt="태국"/></div><span class="store-country-name">태국</span><span class="store-country-price">900원부터</span></div>
+            <div class="store-country-item"><div class="store-flag-circle"><img src="https://cdn.jsdelivr.net/gh/HatScripts/circle-flags@latest/flags/ph.svg" alt="필리핀"/></div><span class="store-country-name">필리핀</span><span class="store-country-price">2,200원부터</span></div>
+            <div class="store-country-item"><div class="store-flag-circle"><img src="https://cdn.jsdelivr.net/gh/HatScripts/circle-flags@latest/flags/tw.svg" alt="대만"/></div><span class="store-country-name">대만</span><span class="store-country-price">2,000원부터</span></div>
+            <div class="store-country-item"><div class="store-flag-circle"><img src="https://cdn.jsdelivr.net/gh/HatScripts/circle-flags@latest/flags/us.svg" alt="미국"/></div><span class="store-country-name">미국</span><span class="store-country-price">2,200원부터</span></div>
+            <div class="store-country-item"><div class="store-flag-circle"><img src="https://cdn.jsdelivr.net/gh/HatScripts/circle-flags@latest/flags/hk.svg" alt="홍콩"/></div><span class="store-country-name">홍콩</span><span class="store-country-price">1,900원부터</span></div>
+          </div>
+        </div>
+
+        <!-- 멀티국가 플랜 -->
+        <div class="store-section">
+          <p class="store-section__title">멀티국가 플랜</p>
+          <p class="store-section__sub">여러 나라를 여행할 때 알맞아요</p>
+          <div class="store-country-list">
+            <div class="store-country-item"><div class="store-flag-circle"><img src="https://cdn.jsdelivr.net/gh/HatScripts/circle-flags@latest/flags/eu.svg" alt="유럽"/></div><span class="store-country-name">유럽 34국</span><span class="store-country-price">2,400원부터</span></div>
+            <div class="store-country-item"><div class="store-flag-circle"><img src="https://cdn.jsdelivr.net/gh/HatScripts/circle-flags@latest/flags/jp.svg" alt="아시아"/></div><span class="store-country-name">아시아 16국</span><span class="store-country-price">1,200원부터</span></div>
+            <div class="store-country-item"><div class="store-flag-circle"><img src="https://cdn.jsdelivr.net/gh/HatScripts/circle-flags@latest/flags/gu.svg" alt="괌"/></div><span class="store-country-name">괌 사이판 2국</span><span class="store-country-price">1,200원부터</span></div>
+            <div class="store-country-item"><div class="store-flag-circle"><img src="https://cdn.jsdelivr.net/gh/HatScripts/circle-flags@latest/flags/cn.svg" alt="중화권"/></div><span class="store-country-name">중화권 4국</span><span class="store-country-price">2,900원부터</span></div>
+            <div class="store-country-item"><div class="store-flag-circle"><img src="https://cdn.jsdelivr.net/gh/HatScripts/circle-flags@latest/flags/cn.svg" alt="중화권"/></div><span class="store-country-name">중화권 3국</span><span class="store-country-price">1,800원부터</span></div>
+            <div class="store-country-item"><div class="store-flag-circle"><img src="https://cdn.jsdelivr.net/gh/HatScripts/circle-flags@latest/flags/un.svg" alt="전세계"/></div><span class="store-country-name">전세계 145국</span><span class="store-country-price">2,800원부터</span></div>
+            <div class="store-country-item"><div class="store-flag-circle"><img src="https://cdn.jsdelivr.net/gh/HatScripts/circle-flags@latest/flags/us.svg" alt="북미"/></div><span class="store-country-name">북미 3국</span><span class="store-country-price">1,800원부터</span></div>
+            <div class="store-country-item"><div class="store-flag-circle"><img src="https://cdn.jsdelivr.net/gh/HatScripts/circle-flags@latest/flags/br.svg" alt="남미"/></div><span class="store-country-name">남미 8국</span><span class="store-country-price">2,600원부터</span></div>
+            <div class="store-country-item"><div class="store-flag-circle"><img src="https://cdn.jsdelivr.net/gh/HatScripts/circle-flags@latest/flags/au.svg" alt="오세아니아"/></div><span class="store-country-name">오세아니아 2국</span><span class="store-country-price">1,900원부터</span></div>
+            <div class="store-country-item"><div class="store-flag-circle"><img src="https://cdn.jsdelivr.net/gh/HatScripts/circle-flags@latest/flags/kz.svg" alt="중앙아시아"/></div><span class="store-country-name">중앙아시아 4국</span><span class="store-country-price">2,600원부터</span></div>
+          </div>
+        </div>
+
+        <!-- 모든 국가 -->
+        <div class="store-section">
+          <p class="store-section__title">모든 국가</p>
+          <p class="store-section__sub">전세계 어디서나 플릿과 함께 여행해요</p>
+          <div class="store-country-list">
+            <div class="store-country-item"><div class="store-flag-circle"><img src="https://cdn.jsdelivr.net/gh/HatScripts/circle-flags@latest/flags/nz.svg" alt="뉴질랜드"/></div><span class="store-country-name">뉴질랜드</span><span class="store-country-price">1,900원부터</span></div>
+            <div class="store-country-item"><div class="store-flag-circle"><img src="https://cdn.jsdelivr.net/gh/HatScripts/circle-flags@latest/flags/tw.svg" alt="대만"/></div><span class="store-country-name">대만</span><span class="store-country-price">2,000원부터</span></div>
+            <div class="store-country-item"><div class="store-flag-circle"><img src="https://cdn.jsdelivr.net/gh/HatScripts/circle-flags@latest/flags/kr.svg" alt="대한민국"/></div><span class="store-country-name">대한민국</span><span class="store-country-price">1,200원부터</span></div>
+            <div class="store-country-item"><div class="store-flag-circle"><img src="https://cdn.jsdelivr.net/gh/HatScripts/circle-flags@latest/flags/de.svg" alt="독일"/></div><span class="store-country-name">독일</span><span class="store-country-price">1,500원부터</span></div>
+            <div class="store-country-item"><div class="store-flag-circle"><img src="https://cdn.jsdelivr.net/gh/HatScripts/circle-flags@latest/flags/ru.svg" alt="러시아"/></div><span class="store-country-name">러시아</span><span class="store-country-price">1,300원부터</span></div>
+            <div class="store-country-item"><div class="store-flag-circle"><img src="https://cdn.jsdelivr.net/gh/HatScripts/circle-flags@latest/flags/mo.svg" alt="마카오"/></div><span class="store-country-name">마카오</span><span class="store-country-price">700원부터</span></div>
+            <div class="store-country-item"><div class="store-flag-circle"><img src="https://cdn.jsdelivr.net/gh/HatScripts/circle-flags@latest/flags/my.svg" alt="말레이시아"/></div><span class="store-country-name">말레이시아</span><span class="store-country-price">1,400원부터</span></div>
+            <div class="store-country-item"><div class="store-flag-circle"><img src="https://cdn.jsdelivr.net/gh/HatScripts/circle-flags@latest/flags/mx.svg" alt="멕시코"/></div><span class="store-country-name">멕시코</span><span class="store-country-price">1,800원부터</span></div>
+            <div class="store-country-item"><div class="store-flag-circle"><img src="https://cdn.jsdelivr.net/gh/HatScripts/circle-flags@latest/flags/mn.svg" alt="몽골"/></div><span class="store-country-name">몽골</span><span class="store-country-price">7,000원부터</span></div>
+            <div class="store-country-item"><div class="store-flag-circle"><img src="https://cdn.jsdelivr.net/gh/HatScripts/circle-flags@latest/flags/us.svg" alt="미국"/></div><span class="store-country-name">미국</span><span class="store-country-price">2,200원부터</span></div>
+          </div>
+        </div>
+
+        <div style="height:80px;"></div>
+      </div><!-- /store-body -->
+
+      <!-- 플로팅 버튼 -->
+      <button class="store-float-btn">멀티국가 플랜</button>
+
+    </div><!-- /storePanel -->
+
+    <!-- 마이 eSIM 패널 -->
+    <div class="myesim-panel" id="myEsimPanel">
+      <div class="myesim-header">
+        <p class="myesim-title">마이 eSIM</p>
+      </div>
+      <!-- 탭 -->
+      <div class="myesim-tabs">
+        <button class="myesim-tab myesim-tab--active" id="myEsimTabAvail">사용 가능</button>
+        <button class="myesim-tab" id="myEsimTabDone">사용 종료</button>
+      </div>
+      <!-- 사용 가능 탭 내용 -->
+      <div class="myesim-body" id="myEsimBodyAvail">
+        <!-- 빈 상태 -->
+        <div class="myesim-empty" id="myEsimEmptyAvail">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#D0D5DD" stroke-width="1.5" stroke-linecap="round"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M15 2v5h-4L9 9v2h6v2H9v2h6v2H9v3"/></svg>
+          <p class="myesim-empty-text">暂无可用套餐</p>
+        </div>
+        <!-- 카드 (결제 후 표시) -->
+        <div class="myesim-card-row" id="myEsimCardRow" style="display:none;">
+          <div class="myesim-card" id="myEsimCard">
+            <div class="myesim-card-top">
+              <div class="myesim-card-flag" id="myEsimFlag"></div>
+              <span class="myesim-card-country" id="myEsimCountry">일본 무제한</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#C0C4CC" stroke-width="2.5" stroke-linecap="round"><polyline points="9 18 15 12 9 6"/></svg>
+            </div>
+            <p class="myesim-card-status">설치 전</p>
+            <p class="myesim-card-plan" id="myEsimPlan">매일 1GB LTE · 1일</p>
+            <button class="myesim-install-btn">설치하기</button>
+          </div>
+          <svg class="myesim-row-arrow" id="myEsimRowArrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C0C4CC" stroke-width="2.5" stroke-linecap="round" style="cursor:pointer;"><polyline points="9 18 15 12 9 6"/></svg>
+        </div>
+      </div>
+      <!-- 사용 종료 탭 내용 -->
+      <div class="myesim-body" id="myEsimBodyDone" style="display:none;">
+        <div class="myesim-empty">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#D0D5DD" stroke-width="1.5" stroke-linecap="round"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M15 2v5h-4L9 9v2h6v2H9v2h6v2H9v3"/></svg>
+          <p class="myesim-empty-text">暂无已结束套餐</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 폭죽 캔버스 (폰 화면 전체 커버) -->
+    <canvas id="fireworksCanvas" style="position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;display:none;z-index:999;"></canvas>
+
+    <!-- 여행 안심+ 바텀 시트 -->
+    <div class="bottom-sheet-overlay" id="assuranceSheetOverlay"></div>
+    <div class="bottom-sheet" id="assuranceSheet">
+      <div class="bottom-sheet__handle-wrap" id="assuranceSheetHandle">
+        <div class="bottom-sheet__handle"></div>
+      </div>
+      <div class="bottom-sheet__scroll">
+
+        <!-- 닫기 버튼 -->
+        <button class="bottom-sheet__close" id="assuranceSheetClose">✕</button>
+
+        <!-- 상단 타이틀 -->
+        <div class="bs-hero">
+          <p class="bs-hero__label">안심+ 서비스 안내</p>
+          <p class="bs-hero__title">현지에 도착했는데<br>데이터가 안 터진다면?</p>
+          <!-- 아이콘 -->
+          <div class="bs-hero__icon">
+            <svg width="72" height="72" viewBox="0 0 72 72" fill="none">
+              <rect width="72" height="72" rx="20" fill="#FFF0E8"/>
+              <rect x="16" y="20" width="40" height="30" rx="6" fill="#ff6f0f" opacity="0.15"/>
+              <rect x="20" y="24" width="32" height="22" rx="4" fill="#ff6f0f" opacity="0.35"/>
+              <path d="M24 36 Q36 28 48 36" stroke="#ff6f0f" stroke-width="3" fill="none" stroke-linecap="round"/>
+              <circle cx="50" cy="24" r="10" fill="#ff3b30"/>
+              <line x1="46" y1="20" x2="54" y2="28" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+              <line x1="54" y1="20" x2="46" y2="28" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- 상황 설명 카드 -->
+        <div class="bs-situation">
+          <p class="bs-situation__text">현지에서 데이터 연결이 안 되고<br>인터넷이 전혀 작동하지 않아요</p>
+        </div>
+
+        <!-- 플릿 도움 섹션 -->
+        <p class="bs-section-title">제가 이렇게 도와드려요</p>
+
+        <div class="bs-help-card">
+          <div class="bs-help-card__icon">
+            <svg width="56" height="56" viewBox="0 0 56 56" fill="none">
+              <rect width="56" height="56" rx="16" fill="#EEF0FF"/>
+              <circle cx="28" cy="28" r="14" stroke="#5B6CF7" stroke-width="2.5" fill="none"/>
+              <path d="M20 28 A8 8 0 0 1 28 20" stroke="#5B6CF7" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+              <path d="M36 28 A8 8 0 0 1 28 36" stroke="#5B6CF7" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+              <rect x="22" y="25" width="12" height="8" rx="2" fill="#5B6CF7"/>
+              <polyline points="24,21 28,17 32,21" fill="none" stroke="#5B6CF7" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <p class="bs-help-card__title">즉시 기술 지원</p>
+          <p class="bs-help-card__desc">데이터 연결 문제를<br>전문 팀이 바로 해결해드려요.</p>
+        </div>
+
+        <div class="bs-help-card">
+          <div class="bs-help-card__icon">
+            <svg width="56" height="56" viewBox="0 0 56 56" fill="none">
+              <rect width="56" height="56" rx="16" fill="#EEF0FF"/>
+              <rect x="16" y="20" width="24" height="18" rx="4" fill="#5B6CF7" opacity="0.3"/>
+              <rect x="19" y="23" width="18" height="12" rx="2" fill="#5B6CF7" opacity="0.7"/>
+              <path d="M22 32 L26 36 L34 28" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <p class="bs-help-card__title">eSIM 재발급 또는 환불</p>
+          <p class="bs-help-card__desc">문제 해결이 어렵다면<br>즉시 재발급하거나 환불해드려요.</p>
+        </div>
+
+        <!-- 환불 조건 체크리스트 -->
+        <p class="bs-checklist-box__title">아래 상황에 모두 해당될 경우<br>신청해주세요</p>
+        <div class="bs-checklist-box">
+          <div class="bs-checklist-item">
+            <svg width="18" height="18" viewBox="0 0 22 22" fill="none"><circle cx="11" cy="11" r="11" fill="#1A1A2E"/><path d="M6 11.5l3.5 3.5 6.5-7" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>짐싸에서 예약을 하고 파트너의 사정에 의해 취소됐어요.</span>
+          </div>
+          <div class="bs-checklist-item">
+            <svg width="18" height="18" viewBox="0 0 22 22" fill="none"><circle cx="11" cy="11" r="11" fill="#1A1A2E"/><path d="M6 11.5l3.5 3.5 6.5-7" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>예약일 기준 2일 이내에 취소됐어요.</span>
+          </div>
+        </div>
+
+        <!-- 신청 방법 -->
+        <p class="bs-section-title">양식 제출 없이 바로 진행드려요!</p>
+        <p class="bs-section-sub">전화 또는 채팅으로 문의주시면 빠르게 해결해드릴게요.</p>
+
+        <div class="bs-contact-row">
+          <button class="bs-contact-btn bs-contact-btn--phone">
+            <div class="bs-contact-btn__circle">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#4CD964" stroke-width="2.2" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.68A2 2 0 012 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 14z"/></svg>
+            </div>
+            <span>전화로 문의</span>
+          </button>
+          <button class="bs-contact-btn bs-contact-btn--chat">
+            <div class="bs-contact-btn__circle">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#555" stroke-width="2.2" stroke-linecap="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/><circle cx="9" cy="10" r="1" fill="#555"/><circle cx="12" cy="10" r="1" fill="#555"/><circle cx="15" cy="10" r="1" fill="#555"/></svg>
+            </div>
+            <span>채팅으로 문의</span>
+          </button>
+        </div>
+
+        <!-- 참고사항 -->
+        <div class="bs-notice">
+          <p class="bs-notice__title">연락하기 전에 꼭 참고해주세요</p>
+          <ul class="bs-notice__list">
+            <li>이전 견적과 조건이 같은 견적 (차량, 투입인원, 견적가 등)을 우선으로 선정해요.
+            </li>
+            <li>견적 금액 외 현장에서 발생하는 추가금은 약관 보상 범위에 해당하지 않아요.</li>
+            <li>예약 확정 당일에 취소된 경우는 보상 범위에 해당하지 않아요.</li>
+          </ul>
+        </div>
+
+        <!-- 다른 문제들도 해결해드려요 -->
+        <div class="bs-other-wrap">
+          <p class="bs-other-title">다른 문제들도 해결해드려요</p>
+          <div class="bs-other-list">
+            <button class="bs-other-item bs-other-item--qr">
+              <div class="bs-other-item__icon" style="background:transparent; padding:0;">
+                <img src="icon.svg" width="28" height="28" style="display:block;"/>
+              </div>
+              <span class="bs-other-item__text" style="font-size:12px;">QR 코드 설치 중 오류가 발생했어요</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#C0C4CC" stroke-width="2.5" stroke-linecap="round"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+            <button class="bs-other-item bs-other-item--qr">
+              <div class="bs-other-item__icon" style="background:transparent; padding:0;">
+                <img src="icon.svg" width="28" height="28" style="display:block;"/>
+              </div>
+              <span class="bs-other-item__text" style="font-size:12px;">내 기기에서 eSIM을 지원하지 않아요</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#C0C4CC" stroke-width="2.5" stroke-linecap="round"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+            <button class="bs-other-item bs-other-item--qr">
+              <div class="bs-other-item__icon" style="background:transparent; padding:0;">
+                <img src="icon.svg" width="28" height="28" style="display:block;"/>
+              </div>
+              <span class="bs-other-item__text" style="font-size:12px;">구매한 상품과 데이터 용량이 달라요</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#C0C4CC" stroke-width="2.5" stroke-linecap="round"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div style="height: 32px;"></div>
+      </div><!-- /scroll -->
+    </div><!-- /bottom-sheet -->
+
+    <!-- 홈 화면 추가 확인 모달 -->
+    <div class="add-home-overlay" id="addHomeOverlay" style="display:none;">
+      <div class="add-home-modal">
+        <p class="add-home-msg">해당 플랜을 홈 화면에 추가하시겠습니까?</p>
+        <div class="add-home-btns">
+          <button class="add-home-btn add-home-btn--cancel" id="addHomeCancelBtn">취소</button>
+          <button class="add-home-btn add-home-btn--confirm" id="addHomeConfirmBtn">추가하기</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+<script>
+  (function() {
+    var overlay    = document.getElementById('panelOverlay');
+    var slidePanel = document.getElementById('slidePanel');
+    var searchPanel = document.getElementById('searchPanel');
+
+    var countryDetailPanel = document.getElementById('countryDetailPanel');
+
+    function openSlide()  { slidePanel.classList.add('active');  overlay.classList.add('active'); }
+    function openSearch() { searchPanel.classList.add('active'); overlay.classList.add('active'); }
+    // ── 국가별 데이터 ──
+    var countryData = {
+      '홍콩': {
+        img: 'hongkong.png',
+        flag: 'https://cdn.jsdelivr.net/gh/HatScripts/circle-flags@latest/flags/hk.svg',
+        title: '홍콩 무제한',
+        startPrice: '800',
+        region: '홍콩',
+        network: 'China Mobile / SmarTone',
+        plans: [
+          { price: '5,300', label: '매일 1GB LTE + 저속 무제한 플랜을', gb: '1GB', original: '6,200원', sale: '5,300원', desc: '짧은 영상을 보거나 사진을 보낼 수 있어요' },
+          { price: '9,100', label: '매일 2GB LTE + 저속 무제한 플랜을', gb: '2GB', original: '12,100원', sale: '9,100원', desc: '영상도 보고 SNS도 하기에 충분해요', best: true },
+          { price: '11,400', label: '매일 3GB LTE + 저속 무제한 플랜을', gb: '3GB', original: '17,500원', sale: '11,400원', desc: '잔여량 걱정 없이 자유롭게 사용해요' },
+        ]
+      },
+      '일본': {
+        img: 'japan.png',
+        flag: 'https://cdn.jsdelivr.net/gh/HatScripts/circle-flags@latest/flags/jp.svg',
+        title: '일본 무제한',
+        startPrice: '600',
+        region: '일본',
+        network: 'NTT Docomo / SoftBank',
+        plans: [
+          { price: '4,500', label: '매일 1GB LTE + 저속 무제한 플랜을', gb: '1GB', original: '5,200원', sale: '4,500원', desc: '짧은 영상을 보거나 사진을 보낼 수 있어요' },
+          { price: '7,800', label: '매일 2GB LTE + 저속 무제한 플랜을', gb: '2GB', original: '10,400원', sale: '7,800원', desc: '영상도 보고 SNS도 하기에 충분해요', best: true },
+          { price: '9,900', label: '매일 3GB LTE + 저속 무제한 플랜을', gb: '3GB', original: '15,000원', sale: '9,900원', desc: '잔여량 걱정 없이 자유롭게 사용해요' },
+        ]
+      },
+      '태국': {
+        img: 'thailand.png',
+        flag: 'https://cdn.jsdelivr.net/gh/HatScripts/circle-flags@latest/flags/th.svg',
+        title: '태국 무제한',
+        startPrice: '500',
+        region: '태국',
+        network: 'AIS / DTAC',
+        plans: [
+          { price: '3,900', label: '매일 1GB LTE + 저속 무제한 플랜을', gb: '1GB', original: '4,600원', sale: '3,900원', desc: '짧은 영상을 보거나 사진을 보낼 수 있어요' },
+          { price: '6,800', label: '매일 2GB LTE + 저속 무제한 플랜을', gb: '2GB', original: '9,100원', sale: '6,800원', desc: '영상도 보고 SNS도 하기에 충분해요', best: true },
+          { price: '8,600', label: '매일 3GB LTE + 저속 무제한 플랜을', gb: '3GB', original: '13,200원', sale: '8,600원', desc: '잔여량 걱정 없이 자유롭게 사용해요' },
+        ]
+      },
+      '베트남': {
+        img: 'vietnam.png',
+        flag: 'https://cdn.jsdelivr.net/gh/HatScripts/circle-flags@latest/flags/vn.svg',
+        title: '베트남 무제한',
+        startPrice: '450',
+        region: '베트남',
+        network: 'Viettel / Mobifone',
+        plans: [
+          { price: '3,500', label: '매일 1GB LTE + 저속 무제한 플랜을', gb: '1GB', original: '4,200원', sale: '3,500원', desc: '짧은 영상을 보거나 사진을 보낼 수 있어요' },
+          { price: '6,200', label: '매일 2GB LTE + 저속 무제한 플랜을', gb: '2GB', original: '8,300원', sale: '6,200원', desc: '영상도 보고 SNS도 하기에 충분해요', best: true },
+          { price: '7,900', label: '매일 3GB LTE + 저속 무제한 플랜을', gb: '3GB', original: '12,000원', sale: '7,900원', desc: '잔여량 걱정 없이 자유롭게 사용해요' },
+        ]
+      },
+    };
+
+    function openCountryDetail(name) {
+      var data = countryData[name];
+      if (!data) { alert('데이터 없음: ' + name); return; }
+      window._purchCurrentCountry = name;
+
+      // 헤더
+      document.getElementById('cdpHeaderTitle').textContent = data.title;
+
+      // 히어로
+      document.getElementById('cdpFlagImg').src = data.img;
+      document.getElementById('cdpCountryName').textContent = data.title;
+      document.getElementById('cdpStartPrice').textContent = data.startPrice + '원 부터';
+
+      // 정보 박스
+      document.getElementById('cdpInfoRegion').textContent = data.region;
+      document.getElementById('cdpInfoNetwork').textContent = data.network;
+
+      // 구매 패널 국가명
+      document.querySelectorAll('.purch-intro__country').forEach(function(el) {
+        el.textContent = data.region + ' 에서';
+      });
+
+      // 구매하기 버튼 가격
+      document.getElementById('cdpBuyBtn').textContent = data.startPrice + '원 부터 구매하기';
+
+      // 데이터 플랜 카드 동적 생성
+      var planList = document.getElementById('dpPlanList');
+      planList.innerHTML = data.plans.map(function(p) {
+        return '<div class="dp-plan-card" data-price="' + p.price + '" data-label="' + p.label + '">' +
+          (p.best ? '<span class="dp-plan-card__best">Best</span>' : '') +
+          '<div class="dp-plan-card__top">' +
+            '<span class="dp-plan-card__gb">' + p.gb + '</span>' +
+            '<div class="dp-plan-card__prices">' +
+              '<span class="dp-plan-card__original">' + p.original + '</span>' +
+              '<span class="dp-plan-card__sale">' + p.sale + '</span>' +
+            '</div>' +
+          '</div>' +
+          '<p class="dp-plan-card__desc">' + p.desc + '</p>' +
+        '</div>';
+      }).join('');
+
+      document.getElementById('cdpTitle').textContent = name;
+      countryDetailPanel.classList.add('active');
+    }
+    function closeAll()   {
+      slidePanel.classList.remove('active');
+      searchPanel.classList.remove('active');
+      countryDetailPanel.classList.remove('active');
+      overlay.classList.remove('active');
+    }
+
+    document.getElementById('countryDetailClose').addEventListener('click', function() {
+      countryDetailPanel.classList.remove('active');
+      // 검색 패널에서 진입했으면 검색 패널로 복귀
+      if (searchPanel.classList.contains('active')) {
+        // 이미 active 상태이므로 그대로 유지 (아무것도 안 해도 됨)
+      }
+    });
+
+    // 아코디언 토글
+    function toggleAccordion(id) {
+      document.getElementById(id).classList.toggle('cdp-accordion--open');
+    }
+
+    // 로밍망 / 총알로컬망 탭 전환
+    // FAQ 아코디언
+    function toggleFaq(btn) {
+      var item = btn.closest('.cdp-faq__item');
+      item.classList.toggle('cdp-faq__item--open');
+    }
+
+    document.querySelectorAll('.cdp-network-tab').forEach(function(tab) {
+      tab.addEventListener('click', function() {
+        document.querySelectorAll('.cdp-network-tab').forEach(function(t) {
+          t.classList.remove('cdp-network-tab--active');
+        });
+        this.classList.add('cdp-network-tab--active');
+        document.querySelectorAll('.cdp-network-content').forEach(function(c) {
+          c.style.display = 'none';
+        });
+        var target = this.dataset.target;
+        if (target) document.getElementById(target).style.display = 'block';
+      });
+    });
+
+    // 상품 카드 선택
+
+
+    document.getElementById('assuranceBtn').addEventListener('click', openSlide);
+    document.getElementById('esimCardBtn').addEventListener('click', openSearch);
+
+    // 홈 카드 빈 상태 클릭 → 마이 eSIM 패널 열기
+    document.getElementById('myDataCard').addEventListener('click', function() {
+      var infoEl = document.getElementById('myDataInfo');
+      if (infoEl && infoEl.style.display !== 'none') return; // 구매 후엔 클릭 무시
+      var myEsimPanel = document.getElementById('myEsimPanel');
+      myEsimPanel.classList.add('active');
+      document.querySelectorAll('.tab-btn').forEach(function(b){ b.classList.remove('tab-btn--active'); });
+      document.getElementById('tabMyEsim').classList.add('tab-btn--active');
+    });
+
+    // ── 결제 패널 ──
+    var paymentPanel = document.getElementById('paymentPanel');
+
+    document.getElementById('paymentClose').addEventListener('click', function() {
+      paymentPanel.classList.remove('active');
+    });
+
+    document.getElementById('payPlanToggle').addEventListener('click', function() {
+      var card = document.getElementById('payPlanCard');
+      var chevron = this.querySelector('.pay-chevron');
+      card.classList.toggle('collapsed');
+      chevron.classList.toggle('open');
+    });
+
+    document.getElementById('payFinalBtn').addEventListener('click', function() {
+      var info = window._payPurchaseInfo;
+
+      // 마이 eSIM 사용 가능 탭에 구매 카드 표시
+      if (info) {
+        var gbMatch = info.label ? info.label.match(/(\d+GB)/) : null;
+        var gbText = gbMatch ? gbMatch[1] : (info.label || '');
+
+        // 국기 이미지
+        var flagEl = document.getElementById('myEsimFlag');
+        if (info.img) {
+          flagEl.innerHTML = '<img src="' + info.img + '" style="width:100%;height:100%;object-fit:cover;border-radius:50%;display:block;">';
+        }
+        document.getElementById('myEsimCountry').textContent = info.title;
+        document.getElementById('myEsimPlan').textContent = '매일 ' + gbText + ' LTE · ' + info.days + '일';
+
+        // 빈 상태 숨기고 카드 표시
+        document.getElementById('myEsimEmptyAvail').style.display = 'none';
+        document.getElementById('myEsimCardRow').style.display = 'flex';
+      }
+
+      // 모든 패널 닫기 → 홈 화면으로
+      paymentPanel.classList.remove('active');
+      document.getElementById('purchasePanel').classList.remove('active');
+      document.getElementById('countryDetailPanel').classList.remove('active');
+      document.getElementById('searchPanel').classList.remove('active');
+      overlay.classList.remove('active');
+      resetPurchasePanel();
+      window._purchFinalStep = false;
+      window._payPurchaseInfo = null;
+
+      // 홈 탭 활성화
+      document.querySelectorAll('.tab-btn').forEach(function(b){ b.classList.remove('tab-btn--active'); });
+      document.getElementById('tabHome').classList.add('tab-btn--active');
+
+      // 마이 eSIM 탭 빨간 점 표시
+      var dot = document.getElementById('myEsimBadgeDot');
+      if (dot) dot.style.display = 'block';
+    });
+
+    // ── 여행 안심+ 바텀 시트 ──
+    (function() {
+      var sheet   = document.getElementById('assuranceSheet');
+      var overlay = document.getElementById('assuranceSheetOverlay');
+      var handle  = document.getElementById('assuranceSheetHandle');
+      var card1   = document.getElementById('assuranceCard1');
+
+      // 체크리스트 스크롤 애니메이션
+      var checklistObserver = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry, i) {
+          if (entry.isIntersecting) {
+            var delay = entry.target.dataset.delay || 0;
+            setTimeout(function() {
+              entry.target.classList.add('visible');
+            }, delay);
+            checklistObserver.unobserve(entry.target);
+          }
+        });
+      }, { root: document.querySelector('.bottom-sheet__scroll'), threshold: 0.3 });
+
+      function setupChecklistAnim() {
+        var items = sheet.querySelectorAll('.bs-checklist-item');
+        items.forEach(function(el, i) {
+          el.classList.remove('visible');
+          el.dataset.delay = i * 150;
+          checklistObserver.observe(el);
+        });
+      }
+
+      function openSheet() {
+        sheet.classList.add('active');
+        overlay.classList.add('active');
+        setTimeout(setupChecklistAnim, 100);
+      }
+      function closeSheet() {
+        sheet.style.transition = 'transform 0.35s cubic-bezier(0.4,0,0.2,1)';
+        sheet.style.transform = '';
+        sheet.classList.remove('active');
+        overlay.classList.remove('active');
+        sheet.querySelectorAll('.bs-checklist-item').forEach(function(el) {
+          el.classList.remove('visible');
+        });
+      }
+
+      card1.addEventListener('click', openSheet);
+      overlay.addEventListener('click', closeSheet);
+      document.getElementById('assuranceSheetClose').addEventListener('click', closeSheet);
+
+      // 드래그로 닫기
+      var startY = 0, isDrag = false;
+      function onDragStart(y) { startY = y; isDrag = true; sheet.style.transition = 'none'; }
+      function onDragMove(y) {
+        if (!isDrag) return;
+        var diff = Math.max(0, y - startY);
+        sheet.style.transform = 'translateY(' + diff + 'px)';
+        overlay.style.opacity = Math.max(0, 0.45 - diff / 400);
+      }
+      function onDragEnd(y) {
+        if (!isDrag) return;
+        isDrag = false;
+        var diff = y - startY;
+        if (diff > 100) { closeSheet(); }
+        else {
+          sheet.style.transition = 'transform 0.3s cubic-bezier(0.4,0,0.2,1)';
+          sheet.style.transform = 'translateY(0)';
+          overlay.style.opacity = '';
+          overlay.style.transition = 'opacity 0.3s';
+        }
+      }
+
+      handle.addEventListener('touchstart', function(e){ onDragStart(e.touches[0].clientY); }, { passive: true });
+      handle.addEventListener('touchmove',  function(e){ onDragMove(e.touches[0].clientY); },  { passive: true });
+      handle.addEventListener('touchend',   function(e){ onDragEnd(e.changedTouches[0].clientY); });
+
+      handle.addEventListener('mousedown', function(e){ onDragStart(e.clientY); });
+      window.addEventListener('mousemove', function(e){ onDragMove(e.clientY); });
+      window.addEventListener('mouseup',   function(e){ onDragEnd(e.clientY); });
+    })();
+
+    // ── 여행 안심+ 카드 드래그 ──
+    (function() {
+      var track = document.getElementById('assuranceTrack');
+      if (!track) return;
+      var startX = 0, startScroll = 0, isDragging = false;
+      var lastX = 0, velocity = 0, lastTime = 0;
+
+      function getCardWidth() {
+        var card = track.querySelector('.hscroll-box');
+        return card ? card.offsetWidth + 10 : 160;
+      }
+
+      function snapTo(direction) {
+        var cardW = getCardWidth();
+        var current = Math.round(track.scrollLeft / (cardW * 2));
+        var target = direction === 'left' ? current + 1 : current - 1;
+        target = Math.max(0, target);
+        track.classList.remove('dragging');
+        track.scrollTo({ left: target * cardW * 2, behavior: 'smooth' });
+      }
+
+      function snapNearest() {
+        var cardW = getCardWidth();
+        var target = Math.round(track.scrollLeft / (cardW * 2)) * cardW * 2;
+        track.classList.remove('dragging');
+        track.scrollTo({ left: target, behavior: 'smooth' });
+      }
+
+      // 마우스
+      track.addEventListener('mousedown', function(e) {
+        isDragging = true;
+        startX = lastX = e.pageX;
+        startScroll = track.scrollLeft;
+        velocity = 0;
+        lastTime = Date.now();
+        track.classList.add('dragging');
+        e.preventDefault();
+      });
+      window.addEventListener('mousemove', function(e) {
+        if (!isDragging) return;
+        var now = Date.now();
+        var dt = now - lastTime || 1;
+        velocity = (lastX - e.pageX) / dt;
+        lastX = e.pageX;
+        lastTime = now;
+        track.scrollLeft = startScroll - (e.pageX - startX);
+      });
+      window.addEventListener('mouseup', function(e) {
+        if (!isDragging) return;
+        isDragging = false;
+        var diff = e.pageX - startX;
+        if (Math.abs(diff) > 40 || Math.abs(velocity) > 0.3) {
+          snapTo(velocity > 0 || diff < 0 ? 'left' : 'right');
+        } else {
+          snapNearest();
+        }
+      });
+
+      // 터치
+      track.addEventListener('touchstart', function(e) {
+        startX = lastX = e.touches[0].pageX;
+        startScroll = track.scrollLeft;
+        velocity = 0;
+        lastTime = Date.now();
+      }, { passive: true });
+      track.addEventListener('touchmove', function(e) {
+        var now = Date.now();
+        var dt = now - lastTime || 1;
+        velocity = (lastX - e.touches[0].pageX) / dt;
+        lastX = e.touches[0].pageX;
+        lastTime = now;
+      }, { passive: true });
+      track.addEventListener('touchend', function(e) {
+        var diff = e.changedTouches[0].pageX - startX;
+        if (Math.abs(diff) > 40 || Math.abs(velocity) > 0.3) {
+          snapTo(velocity > 0 || diff < 0 ? 'left' : 'right');
+        } else {
+          snapNearest();
+        }
+      }, { passive: true });
+    })();
+
+    // ── 하단 탭바 ──
+    var myEsimPanel = document.getElementById('myEsimPanel');
+    document.getElementById('tabMyEsim').addEventListener('click', function() {
+      myEsimPanel.classList.add('active');
+      document.querySelectorAll('.tab-btn').forEach(function(b){ b.classList.remove('tab-btn--active'); });
+      this.classList.add('tab-btn--active');
+      // 구매된 eSIM 정보 반영
+      var saved = null;
+      try { saved = JSON.parse(localStorage.getItem('myDataPurchase')); } catch(e){}
+      if (saved) {
+        var flagEl = document.getElementById('myEsimFlag');
+        flagEl.innerHTML = '<img src="' + saved.img + '" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">';
+        document.getElementById('myEsimCountry').textContent = saved.title;
+        var gbMatch = saved.label ? saved.label.match(/(\d+GB)/) : null;
+        var gbText = gbMatch ? gbMatch[1] : (saved.label || '');
+        document.getElementById('myEsimPlan').textContent = '매일 ' + gbText + ' LTE · ' + saved.days + '일';
+      }
+    });
+    document.getElementById('tabHome').addEventListener('click', function() {
+      myEsimPanel.classList.remove('active');
+      storePanel.classList.remove('active');
+      document.querySelectorAll('.tab-btn').forEach(function(b){ b.classList.remove('tab-btn--active'); });
+      this.classList.add('tab-btn--active');
+    });
+
+    // 마이 eSIM 내부 탭 전환
+    // 마이 eSIM > 카드 옆 화살표 클릭 → 홈 추가 확인 모달
+    document.getElementById('myEsimRowArrow').addEventListener('click', function() {
+      document.getElementById('addHomeOverlay').style.display = 'flex';
+    });
+    document.getElementById('addHomeCancelBtn').addEventListener('click', function() {
+      document.getElementById('addHomeOverlay').style.display = 'none';
+    });
+    document.getElementById('addHomeConfirmBtn').addEventListener('click', function() {
+      document.getElementById('addHomeOverlay').style.display = 'none';
+
+      // 마이 eSIM 패널 닫고 홈으로 먼저 이동
+      document.getElementById('myEsimPanel').classList.remove('active');
+      document.querySelectorAll('.tab-btn').forEach(function(b){ b.classList.remove('tab-btn--active'); });
+      document.getElementById('tabHome').classList.add('tab-btn--active');
+
+      // 홈 카드 스피너 표시
+      var empty = document.getElementById('myDataEmpty');
+      var infoEl = document.getElementById('myDataInfo');
+      empty.innerHTML = '<div class="mydata-spinner"></div>';
+
+      // 1.2초 후 카드 정보 반영
+      setTimeout(function() {
+        var country = document.getElementById('myEsimCountry').textContent;
+        var plan = document.getElementById('myEsimPlan').textContent;
+        var flagHTML = document.getElementById('myEsimFlag').innerHTML;
+        document.getElementById('myDataFlag').innerHTML = flagHTML;
+        document.getElementById('myDataCountry').textContent = country;
+        document.getElementById('myDataPlan').textContent = plan;
+        document.getElementById('myDataStatus').textContent = '설치 전';
+        empty.style.display = 'none';
+        infoEl.style.display = '';
+      }, 1200);
+    });
+
+    document.getElementById('myEsimTabAvail').addEventListener('click', function() {
+      this.classList.add('myesim-tab--active');
+      document.getElementById('myEsimTabDone').classList.remove('myesim-tab--active');
+      document.getElementById('myEsimBodyAvail').style.display = 'flex';
+      document.getElementById('myEsimBodyDone').style.display = 'none';
+    });
+    document.getElementById('myEsimTabDone').addEventListener('click', function() {
+      this.classList.add('myesim-tab--active');
+      document.getElementById('myEsimTabAvail').classList.remove('myesim-tab--active');
+      document.getElementById('myEsimBodyAvail').style.display = 'none';
+      document.getElementById('myEsimBodyDone').style.display = 'flex';
+    });
+
+    var storePanel = document.getElementById('storePanel');
+
+    // 스토어 검색박스 → searchPanel 열기 (eSIM 구매 버튼과 동일)
+    document.getElementById('storeSearchBtn').addEventListener('click', function() {
+      openSearch();
+    });
+
+    document.getElementById('tabStore').addEventListener('click', function() {
+      myEsimPanel.classList.remove('active');
+      storePanel.classList.remove('active');
+      document.querySelectorAll('.tab-btn').forEach(function(b){ b.classList.remove('tab-btn--active'); });
+      this.classList.add('tab-btn--active');
+      // searchPanel 열고 스토어 탭 활성화
+      openSearch();
+      var storeTab = document.getElementById('spTabStore');
+      document.querySelectorAll('.sp-tab').forEach(function(b){ b.classList.remove('sp-tab--active'); });
+      storeTab.classList.add('sp-tab--active');
+      document.getElementById('spTabContent').classList.add('sp-tab-content--store');
+    });
+    document.getElementById('tabHome').addEventListener('click', function() {
+      storePanel.classList.remove('active');
+    }, true);
+    document.getElementById('tabAll').addEventListener('click', function() {
+      myEsimPanel.classList.remove('active');
+      document.querySelectorAll('.tab-btn').forEach(function(b){ b.classList.remove('tab-btn--active'); });
+      this.classList.add('tab-btn--active');
+    });
+
+    // 인기국가 카드 클릭
+    document.querySelectorAll('.country-card[data-name]').forEach(function(card) {
+      card.addEventListener('click', function() {
+        var name = this.dataset.name;
+        var data = countryData[name];
+        if (data) saveRecent(name);
+        openCountryDetail(name);
+      });
+    });
+    document.getElementById('searchPanelClose').addEventListener('click', closeAll);
+    overlay.addEventListener('click', closeAll);
+
+    // ── 다음 버튼 플로우 ──
+    var nextBtn      = document.getElementById('deviceNextBtn');
+    var dsSelectWrap = document.getElementById('dsSelectWrap');
+    var dsLoading    = document.getElementById('dsLoading');
+    var dsResult     = document.getElementById('dsResult');
+    var dsResultFail = document.getElementById('dsResultFail');
+
+    // 지원하지 않는 모델 목록
+    var unsupportedModels = ['갤럭시 퀀텀 6'];
+
+    function resetDevice() {
+      dsLoading.classList.remove('visible');
+      dsResult.classList.remove('visible');
+      dsResultFail.classList.remove('visible');
+      // 2단계 초기화
+      var loading2 = document.getElementById('dsLoading2');
+      var result2  = document.getElementById('dsResult2');
+      var btns     = document.getElementById('dsAnswerBtns');
+      if (loading2) loading2.classList.remove('visible');
+      if (result2)  result2.classList.remove('visible');
+      var tip = document.getElementById('dsTip');
+      var buyBtn = document.getElementById('dsBuyBtn');
+      if (tip) tip.classList.remove('visible');
+      if (buyBtn) buyBtn.classList.remove('visible');
+      if (btns) { btns.style.opacity = ''; btns.style.pointerEvents = ''; btns.style.display = ''; btns.style.transition = ''; }
+      document.getElementById('deviceSelectText').textContent = '리스트에서 선택해주세요';
+      document.getElementById('deviceSelectText').style.color = '';
+      nextBtn.classList.remove('active');
+      nextBtn.style.display = '';
+    }
+
+    nextBtn.addEventListener('click', function() {
+      if (!nextBtn.classList.contains('active')) return;
+      nextBtn.style.display = 'none';
+      dsResult.classList.remove('visible');
+      dsResultFail.classList.remove('visible');
+      dsLoading.classList.add('visible');
+
+      var selected = document.getElementById('deviceSelectText').textContent.trim();
+      var isUnsupported = unsupportedModels.indexOf(selected) !== -1;
+
+      setTimeout(function() {
+        dsLoading.classList.remove('visible');
+        if (isUnsupported) {
+          dsResultFail.classList.add('visible');
+        } else {
+          dsResult.classList.add('visible');
+        }
+      }, 1200);
+    });
+
+    document.getElementById('dsResetBtn').addEventListener('click', resetDevice);
+
+    // 폭죽 실행 함수
+    function launchFireworks() {
+      var canvas = document.getElementById('fireworksCanvas');
+      var ctx = canvas.getContext('2d');
+
+      // 폰 화면 = 393 × 852px 기준
+      var W = 393, H = 852;
+      canvas.width = W;
+      canvas.height = H;
+      canvas.style.display = 'block';
+
+      // 물리 설정: 바닥(y=852)에서 출발 → 화면 1/2(y=426)까지 상승 → 낙하
+      // 상승 거리 = 426px, 상승 시간 = 120 프레임(≈2초 @60fps)
+      // g = 2*d / t² = 2*426 / 120² ≈ 0.0592 px/f²
+      var riseFrames = 120;
+      var peakDist   = H / 2;          // 426px 올라감
+      var g          = 2 * peakDist / (riseFrames * riseFrames); // 0.0592
+      var vy0base    = g * riseFrames;  // 7.1 px/f (위쪽 방향 = 음수)
+
+      var colors = ['#FF6B6B','#FFD93D','#6BCB77','#4D96FF','#C77DFF','#FF9F1C','#F72585'];
+      var particles = [];
+
+      for (var i = 0; i < 130; i++) {
+        var spread = 0.8 + Math.random() * 0.4; // 목표 고도 ±20%
+        particles.push({
+          x:        30 + Math.random() * (W - 60),
+          y:        H,
+          vx:       (Math.random() - 0.5) * 2.5,
+          vy:       -(vy0base * spread),
+          color:    colors[Math.floor(Math.random() * colors.length)],
+          size:     4 + Math.random() * 5,
+          alpha:    1,
+          rotation: Math.random() * 360,
+          rotSpeed: (Math.random() - 0.5) * 8,
+          gravity:  g * (0.9 + Math.random() * 0.2),
+          delay:    Math.floor(Math.random() * 22) // 출발 타이밍 분산
+        });
+      }
+
+      var frame      = 0;
+      var TOTAL      = 240; // 4초 @60fps
+      var fadeStart  = H / 2; // y=426 아래로 내려오면 fade 시작
+
+      function animate() {
+        ctx.clearRect(0, 0, W, H);
+        frame++;
+        var alive = false;
+
+        particles.forEach(function(p) {
+          if (frame < p.delay) { alive = true; return; }
+          if (p.alpha <= 0) return;
+          alive = true;
+
+          p.x  += p.vx;
+          p.y  += p.vy;
+          p.vy += p.gravity;
+
+          // 하강 중이고 1/2 아래로 내려오면 fade
+          if (p.vy > 0 && p.y > fadeStart) {
+            p.alpha -= 1 / (riseFrames * 0.85);
+          }
+
+          p.rotation += p.rotSpeed;
+
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, p.alpha);
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rotation * Math.PI / 180);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.45);
+          ctx.restore();
+        });
+
+        if (frame < TOTAL && alive) {
+          requestAnimationFrame(animate);
+        } else {
+          canvas.style.display = 'none';
+        }
+      }
+      animate();
+    }
+
+    // 아니오 → 로딩 → 체크 → 폭죽
+    document.getElementById('dsNoBtn').addEventListener('click', function() {
+      var btns = document.getElementById('dsAnswerBtns');
+      btns.style.transition = 'opacity 0.3s';
+      btns.style.opacity = '0';
+      btns.style.pointerEvents = 'none';
+      setTimeout(function() { btns.style.display = 'none'; }, 300);
+
+      // 2단계 로딩 표시 (버튼 display:none 이후 시작)
+      var loading2 = document.getElementById('dsLoading2');
+      var result2  = document.getElementById('dsResult2');
+      setTimeout(function() { loading2.classList.add('visible'); }, 310);
+
+      setTimeout(function() {
+        loading2.classList.remove('visible');
+        result2.classList.add('visible');
+
+        // 체크 + 텍스트 완료 후 팁 카드 등장
+        setTimeout(function() {
+          document.getElementById('dsTip').classList.add('visible');
+          // 팁 등장 후 구매 버튼 등장
+          setTimeout(function() {
+            document.getElementById('dsBuyBtn').classList.add('visible');
+            // 폭죽 발사
+            launchFireworks();
+          }, 400);
+        }, 900);
+      }, 1200);
+    });
+
+    // 국가 상세 탭 — 클릭 시 해당 섹션으로 스크롤
+    document.querySelectorAll('.cdp2-tab').forEach(function(tab) {
+      tab.addEventListener('click', function() {
+        var target = document.getElementById('cdp2-' + this.dataset.tab);
+        if (!target) return;
+        var body = document.querySelector('#countryDetailPanel .cdp-body');
+        var tabsEl = document.querySelector('.cdp2-tabs');
+        var offset = target.offsetTop - tabsEl.offsetHeight;
+        body.scrollTo({ top: offset, behavior: 'smooth' });
+      });
+    });
+
+    // 스크롤 시 탭 활성화 동기화
+    (function() {
+      var body = document.querySelector('#countryDetailPanel .cdp-body');
+      var sections = ['features', 'guide', 'refund'];
+      if (!body) return;
+      body.addEventListener('scroll', function() {
+        var tabsHeight = document.querySelector('.cdp2-tabs').offsetHeight;
+        var current = sections[0];
+        sections.forEach(function(id) {
+          var el = document.getElementById('cdp2-' + id);
+          if (el && el.offsetTop - tabsHeight - 10 <= body.scrollTop) {
+            current = id;
+          }
+        });
+        document.querySelectorAll('.cdp2-tab').forEach(function(t) {
+          t.classList.toggle('cdp2-tab--active', t.dataset.tab === current);
+        });
+      });
+    })();
+
+    // ── 내 데이터 카드 렌더링 ──
+    function renderMyDataCard(info) {
+      var empty = document.getElementById('myDataEmpty');
+      var infoEl = document.getElementById('myDataInfo');
+      if (!info) {
+        empty.style.display = '';
+        infoEl.style.display = 'none';
+        return;
+      }
+      // 국기 이미지
+      var flagEl = document.getElementById('myDataFlag');
+      flagEl.innerHTML = '<img src="' + info.img + '" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">';
+      document.getElementById('myDataCountry').textContent = info.title;
+      document.getElementById('myDataStatus').textContent = info.status || '설치 전';
+      // 플랜 설명: "매일 Xgb LTE · N일" 형태
+      var gbMatch = info.label.match(/(\d+GB)/);
+      var gbText = gbMatch ? gbMatch[1] : info.label;
+      document.getElementById('myDataPlan').textContent = '매일 ' + gbText + ' LTE · ' + info.days + '일';
+      empty.style.display = 'none';
+      infoEl.style.display = '';
+    }
+
+    // (UI 확인용 — 새로고침 시 초기화)
+
+    // 구매 패널 초기화 함수
+    function resetPurchasePanel() {
+      // 날짜 카드 초기화
+      var infoBtn = document.getElementById('purchDayInfoBtn');
+      infoBtn.classList.remove('purch-dayinfo-row--open');
+      infoBtn.dataset.selected = 'false';
+      var dayInfoText = document.getElementById('purchDayInfoText');
+      dayInfoText.textContent = '24시간 기준으로 하루를 계산해요';
+      dayInfoText.classList.remove('purch-dayinfo-row__text--selected');
+      document.getElementById('purchDayListWrap').classList.remove('purch-daylist-wrap--open');
+      document.querySelectorAll('#purchDayList .purch-day-item').forEach(function(b) {
+        b.classList.remove('purch-day-item--selected');
+      });
+
+      // 선택된 플랜 row 숨기기
+      document.getElementById('purchPlanSelected').classList.remove('purch-day-selected--visible');
+      document.getElementById('purchPlanSelectedText').textContent = '';
+
+      // 선택된 수량 row 숨기기
+      document.getElementById('purchQtySelected').classList.remove('purch-day-selected--visible');
+      document.getElementById('purchQtySelectedText').textContent = '';
+
+      // 데이터 플랜 섹션 닫기 + 카드 선택 해제
+      document.getElementById('purchDataSection').classList.remove('purch-data-section--visible');
+      document.querySelectorAll('.dp-plan-card').forEach(function(c) {
+        c.classList.remove('dp-plan-card--selected', 'dp-plan-card--anim');
+        c.style.animationDelay = '';
+      });
+      var dpIntro = document.querySelector('#purchDataSection .dp-intro');
+      if (dpIntro) dpIntro.classList.remove('dp-intro--anim');
+
+      // 수량 섹션 닫기 + 리스트 펼치기
+      document.getElementById('purchQtySection').classList.remove('purch-data-section--visible');
+      document.getElementById('purchQtyListWrap').classList.remove('purch-qty-list-wrap--closed');
+      document.getElementById('purchQtyToggle').classList.remove('purch-qty-header--closed', 'purch-qty-header--anim');
+      document.querySelectorAll('#purchQtyList .purch-day-item').forEach(function(item) {
+        item.classList.remove('purch-qty-item--anim');
+        item.style.animationDelay = '';
+      });
+
+      // 최종 요약 섹션 닫기
+      document.getElementById('purchSummarySection').classList.remove('purch-data-section--visible');
+
+      // 하단 버튼 초기화
+      var buyBtn = document.getElementById('purchBuyBtn');
+      buyBtn.disabled = true;
+      buyBtn.classList.remove('purch-buy-btn--active');
+      buyBtn.textContent = '사용 기간을 선택해주세요';
+      document.getElementById('purchCartBtn').style.display = 'none';
+      window._purchPlanStep = false;
+      window._purchFinalStep = false;
+      window._purchSelectedDay = null;
+      window._purchSelectedLabel = null;
+      window._purchSelectedPrice = null;
+      window._purchFinalQty = null;
+      window._purchFinalTotal = null;
+    }
+
+    // 800원 부터 구매하기 → 초기화 후 패널 열기
+    var purchasePanel = document.getElementById('purchasePanel');
+    document.getElementById('cdpBuyBtn').addEventListener('click', function() {
+      resetPurchasePanel();
+      purchasePanel.classList.add('active');
+    });
+    document.getElementById('purchaseClose').addEventListener('click', function() {
+      purchasePanel.classList.remove('active');
+    });
+
+    // 토글 행 클릭
+    // - 날짜 미선택 상태: 날짜 리스트 펼치기/접기
+    // - 날짜 선택 후: 날짜 리스트 다시 펼쳐서 재선택
+    // 날짜 아이템 순차 등장 애니메이션
+    function animateDayItems() {
+      var items = document.querySelectorAll('#purchDayList .purch-day-item');
+      items.forEach(function(item) {
+        item.classList.remove('purch-qty-item--anim');
+        item.style.animationDelay = '';
+      });
+      items.forEach(function(item, i) {
+        void item.offsetWidth;
+        item.style.animationDelay = (i * 60) + 'ms';
+        item.classList.add('purch-qty-item--anim');
+      });
+    }
+
+    document.getElementById('purchDayInfoBtn').addEventListener('click', function() {
+      var wrap = document.getElementById('purchDayListWrap');
+      var isSelected = this.dataset.selected === 'true';
+      if (isSelected) {
+        // 재선택 모드: 리스트 토글 + 데이터 플랜 숨기기
+        var isOpen = wrap.classList.contains('purch-daylist-wrap--open');
+        this.classList.toggle('purch-dayinfo-row--open', !isOpen);
+        wrap.classList.toggle('purch-daylist-wrap--open', !isOpen);
+        if (!isOpen) {
+          animateDayItems();
+          document.getElementById('purchDataSection').classList.remove('purch-data-section--visible');
+          document.getElementById('purchPlanSelected').classList.remove('purch-day-selected--visible');
+          document.getElementById('purchQtySection').classList.remove('purch-data-section--visible');
+          document.getElementById('purchQtySelected').classList.remove('purch-day-selected--visible');
+          document.getElementById('purchSummarySection').classList.remove('purch-data-section--visible');
+          document.getElementById('purchCartBtn').style.display = 'none';
+          var buyBtn = document.getElementById('purchBuyBtn');
+          buyBtn.disabled = true;
+          buyBtn.classList.remove('purch-buy-btn--active');
+          buyBtn.textContent = '고속데이터를 선택해주세요';
+        }
+      } else {
+        // 일반 토글
+        var opening = !wrap.classList.contains('purch-daylist-wrap--open');
+        this.classList.toggle('purch-dayinfo-row--open');
+        wrap.classList.toggle('purch-daylist-wrap--open');
+        if (opening) animateDayItems();
+      }
+    });
+
+    // 날짜 선택 → 리스트 접고 텍스트 교체, 데이터 플랜 펼침
+    document.getElementById('purchDayList').addEventListener('click', function(e) {
+      var btn = e.target.closest('.purch-day-item');
+      if (!btn) return;
+      var day = btn.dataset.day;
+
+      // 날짜 저장
+      window._purchSelectedDay = parseInt(day, 10);
+
+      // 토글 행 텍스트를 "N일 동안" 으로 교체 (카드 위치 불변)
+      var infoBtn = document.getElementById('purchDayInfoBtn');
+      var dayInfoText = document.getElementById('purchDayInfoText');
+      dayInfoText.textContent = day + '일 동안';
+      dayInfoText.classList.add('purch-dayinfo-row__text--selected');
+      infoBtn.dataset.selected = 'true';
+      infoBtn.classList.remove('purch-dayinfo-row--open');
+
+      // 날짜 리스트 닫기
+      document.getElementById('purchDayListWrap').classList.remove('purch-daylist-wrap--open');
+
+      // 데이터 플랜 펼치기 + 애니메이션
+      document.getElementById('purchDataSection').classList.add('purch-data-section--visible');
+
+      // 인트로 텍스트 애니메이션
+      var dpIntro = document.querySelector('#purchDataSection .dp-intro');
+      dpIntro.classList.remove('dp-intro--anim');
+      void dpIntro.offsetWidth; // reflow로 애니메이션 재시작
+      dpIntro.classList.add('dp-intro--anim');
+
+      // 카드 순차 등장 (텍스트 끝난 후 150ms 간격)
+      var cards = document.querySelectorAll('#dpPlanList .dp-plan-card');
+      cards.forEach(function(c) {
+        c.classList.remove('dp-plan-card--anim');
+        c.style.animationDelay = '';
+      });
+      cards.forEach(function(c, i) {
+        void c.offsetWidth;
+        c.style.animationDelay = (320 + i * 150) + 'ms';
+        c.classList.add('dp-plan-card--anim');
+      });
+
+      // 데이터 플랜 초기화
+      cards.forEach(function(c) {
+        c.classList.remove('dp-plan-card--selected');
+      });
+      var buyBtn = document.getElementById('purchBuyBtn');
+      buyBtn.disabled = true;
+      buyBtn.classList.remove('purch-buy-btn--active');
+      buyBtn.textContent = '고속데이터를 선택해주세요';
+    });
+
+    // 데이터 플랜 카드 클릭 → 파란 테두리 + 하단 버튼 활성화
+    window._purchPlanStep = false; // 플랜 선택 대기 중 여부
+    document.getElementById('dpPlanList').addEventListener('click', function(e) {
+      var card = e.target.closest('.dp-plan-card');
+      if (!card) return;
+      this.querySelectorAll('.dp-plan-card').forEach(function(c) {
+        c.classList.remove('dp-plan-card--selected');
+      });
+      card.classList.add('dp-plan-card--selected');
+
+      // 선택한 플랜 저장
+      window._purchSelectedPrice = parseInt(card.dataset.price.replace(/,/g, ''), 10);
+      window._purchSelectedLabel = card.dataset.label;
+      window._purchPlanStep = true;
+
+      // 버튼 활성화 (가격 표시)
+      var buyBtn = document.getElementById('purchBuyBtn');
+      buyBtn.disabled = false;
+      buyBtn.classList.add('purch-buy-btn--active');
+      buyBtn.textContent = card.dataset.price + '원 선택';
+    });
+
+    // 하단 버튼 클릭 → 플랜 선택 or 최종 구매
+    document.getElementById('purchBuyBtn').addEventListener('click', function() {
+      // ── 최종 구매 완료 단계 → 결제 패널 열기 ──
+      if (window._purchFinalStep) {
+        var currentCountry = window._purchCurrentCountry || '홍콩';
+        var cData = countryData[currentCountry] || {};
+        var days = window._purchSelectedDay || 1;
+        var qty = window._purchFinalQty || 1;
+        var total = window._purchFinalTotal || 0;
+        var label = window._purchSelectedLabel || '';
+        var gbMatch = label.match(/(\d+GB)/);
+        var gbText = gbMatch ? gbMatch[1] : label;
+
+        // 결제 패널 데이터 채우기
+        var countryTitle = cData.title || currentCountry + ' 무제한';
+        var originalPrice = (window._purchSelectedPrice || 0) * qty;
+        var productDiscount = Math.round(originalPrice * 0.24);
+        var specialDiscount = Math.round((originalPrice - productDiscount) * 0.05);
+        var couponDiscount = 5000;
+        var finalTotal = originalPrice - productDiscount - specialDiscount - couponDiscount;
+        var saving = productDiscount + specialDiscount + couponDiscount;
+
+        document.getElementById('payPlanQty').textContent = qty;
+        document.getElementById('payPlanQtyBadge').textContent = qty + '개';
+        document.getElementById('payPlanName').textContent = countryTitle;
+        document.getElementById('payPlanDesc').textContent = '매일 ' + gbText + ' LTE · ' + days + '일';
+        document.getElementById('payPlanSalePrice').textContent = (originalPrice - productDiscount).toLocaleString() + '원';
+        document.getElementById('payPlanOrigPrice').textContent = originalPrice.toLocaleString() + '원';
+        document.getElementById('paySpecialDiscount').textContent = '- ' + specialDiscount.toLocaleString() + ' 원';
+        document.getElementById('paySpecialDiscount2').textContent = '- ' + specialDiscount.toLocaleString() + ' 원';
+        document.getElementById('payCouponDiscount').textContent = '- ' + couponDiscount.toLocaleString() + ' 원';
+        document.getElementById('payCouponDiscount2').textContent = '- ' + couponDiscount.toLocaleString() + ' 원';
+        document.getElementById('payOrderAmt').textContent = originalPrice.toLocaleString() + ' 원';
+        document.getElementById('payProductDiscount').textContent = '- ' + productDiscount.toLocaleString() + ' 원';
+        document.getElementById('payTotalFinal').textContent = finalTotal.toLocaleString() + '원';
+        document.getElementById('payFinalBtn').textContent = finalTotal.toLocaleString() + '원 결제하기';
+        document.getElementById('paySavingText').textContent = '총 ' + saving.toLocaleString() + '원 할인 받았어요';
+
+        // 결제 패널 저장 (완료 시 사용)
+        window._payPurchaseInfo = {
+          country: currentCountry,
+          title: countryTitle,
+          img: cData.img || '',
+          days: days,
+          label: label,
+          qty: qty,
+          total: finalTotal,
+          status: '설치 전'
+        };
+
+        document.getElementById('paymentPanel').classList.add('active');
+        return;
+      }
+
+      if (!window._purchPlanStep) return;
+      window._purchPlanStep = false;
+
+      // 버튼 즉시 비활성화
+      this.disabled = true;
+      this.classList.remove('purch-buy-btn--active');
+      this.textContent = '수량을 선택해주세요';
+
+      // 데이터 플랜 섹션 접기
+      document.getElementById('purchDataSection').classList.remove('purch-data-section--visible');
+
+      // 접힌 후 선택된 플랜 표시 + 수량 섹션 펼치기
+      setTimeout(function() {
+        // 선택된 플랜 표시
+        document.getElementById('purchPlanSelectedText').textContent = window._purchSelectedLabel;
+        document.getElementById('purchPlanSelected').classList.add('purch-day-selected--visible');
+
+        // 수량 섹션 펼치기
+        document.getElementById('purchQtySection').classList.add('purch-data-section--visible');
+
+        // 인트로 텍스트 먼저 등장
+        var qtyIntro = document.getElementById('purchQtyIntro');
+        qtyIntro.classList.remove('dp-intro--anim');
+        void qtyIntro.offsetWidth;
+        qtyIntro.classList.add('dp-intro--anim');
+
+        // 카드 토글 행 등장
+        var qtyHeader = document.getElementById('purchQtyToggle');
+        qtyHeader.classList.remove('purch-qty-header--anim');
+        void qtyHeader.offsetWidth;
+        qtyHeader.style.animationDelay = '280ms';
+        qtyHeader.classList.add('purch-qty-header--anim');
+
+        // 수량 버튼 순차 등장
+        var qtyItems = document.querySelectorAll('#purchQtyList .purch-day-item');
+        qtyItems.forEach(function(item) {
+          item.classList.remove('purch-qty-item--anim');
+          item.style.animationDelay = '';
+        });
+        qtyItems.forEach(function(item, i) {
+          void item.offsetWidth;
+          item.style.animationDelay = (420 + i * 100) + 'ms';
+          item.classList.add('purch-qty-item--anim');
+        });
+      }, 320);
+      this.textContent = '수량을 선택해주세요';
+    });
+
+    // 선택된 플랜 클릭 → 재선택
+    document.getElementById('purchPlanSelected').addEventListener('click', function() {
+      this.classList.remove('purch-day-selected--visible');
+      document.getElementById('purchDataSection').classList.add('purch-data-section--visible');
+      document.getElementById('purchQtySection').classList.remove('purch-data-section--visible');
+      document.getElementById('purchQtySelected').classList.remove('purch-day-selected--visible');
+      document.getElementById('purchSummarySection').classList.remove('purch-data-section--visible');
+      var buyBtn = document.getElementById('purchBuyBtn');
+      buyBtn.disabled = true;
+      buyBtn.classList.remove('purch-buy-btn--active');
+      buyBtn.textContent = '고속데이터를 선택해주세요';
+      document.getElementById('purchCartBtn').style.display = 'none';
+    });
+
+    // 수량 선택 → 접기, 최종 요약 표시
+    document.getElementById('purchQtyList').addEventListener('click', function(e) {
+      var btn = e.target.closest('.purch-day-item');
+      if (!btn) return;
+      var qty = parseInt(btn.dataset.qty, 10);
+      var unitPrice = window._purchSelectedPrice || 0;
+      var totalOriginal = unitPrice * qty;
+      var discount = Math.round(totalOriginal * 0.24);
+      var totalSale = totalOriginal - discount;
+      var pct = 24;
+
+      // 수량 섹션 접기
+      document.getElementById('purchQtySection').classList.remove('purch-data-section--visible');
+      setTimeout(function() {
+        // 선택된 수량 표시
+        document.getElementById('purchQtySelectedText').textContent = qty + '개';
+        document.getElementById('purchQtySelected').classList.add('purch-day-selected--visible');
+
+        // 요약 내용 업데이트
+        document.getElementById('purchOriginalPrice').textContent = totalOriginal.toLocaleString() + '원';
+        document.getElementById('purchDiscountBadge').textContent = pct + '% 할인';
+        document.getElementById('purchSalePrice').textContent = totalSale.toLocaleString() + '원';
+
+        // 요약 섹션 펼치기
+        document.getElementById('purchSummarySection').classList.add('purch-data-section--visible');
+
+        // 버튼 업데이트
+        var buyBtn = document.getElementById('purchBuyBtn');
+        buyBtn.disabled = false;
+        buyBtn.classList.add('purch-buy-btn--active');
+        buyBtn.textContent = totalSale.toLocaleString() + '원 구매하기';
+        window._purchFinalStep = true;
+        window._purchFinalQty = qty;
+        window._purchFinalTotal = totalSale;
+        var cartBtn = document.getElementById('purchCartBtn');
+        cartBtn.style.display = 'block';
+      }, 350);
+    });
+
+    // 선택된 수량 클릭 → 재선택
+    document.getElementById('purchQtySelected').addEventListener('click', function() {
+      this.classList.remove('purch-day-selected--visible');
+      document.getElementById('purchQtySection').classList.add('purch-data-section--visible');
+      document.getElementById('purchSummarySection').classList.remove('purch-data-section--visible');
+      var buyBtn = document.getElementById('purchBuyBtn');
+      buyBtn.disabled = true;
+      buyBtn.classList.remove('purch-buy-btn--active');
+      buyBtn.textContent = '수량을 선택해주세요';
+      document.getElementById('purchCartBtn').style.display = 'none';
+    });
+
+    // 수량 헤더 화살표 → 리스트 토글
+    document.getElementById('purchQtyToggle').addEventListener('click', function() {
+      this.classList.toggle('purch-qty-header--closed');
+      document.getElementById('purchQtyListWrap').classList.toggle('purch-qty-list-wrap--closed');
+    });
+
+    // eSIM 구매하러 가기 → 검색 패널 열기
+    document.getElementById('dsBuyBtn').addEventListener('click', function() {
+      slidePanel.classList.remove('active');
+      overlay.classList.remove('active');
+      openSearch();
+    });
+
+    // 모델 리스트 패널
+    var modelListPanel = document.getElementById('modelListPanel');
+    document.getElementById('deviceSelectRow').addEventListener('click', function() {
+      modelListPanel.classList.add('active');
+    });
+    document.getElementById('modelListClose').addEventListener('click', function() {
+      modelListPanel.classList.remove('active');
+    });
+    // 모델 선택 시
+    document.querySelectorAll('.model-item').forEach(function(item) {
+      item.addEventListener('click', function() {
+        document.getElementById('deviceSelectText').textContent = this.textContent;
+        document.getElementById('deviceSelectText').style.color = '#1A1A2E';
+        modelListPanel.classList.remove('active');
+        nextBtn.classList.add('active');
+        resetDevice();
+        nextBtn.classList.add('active');
+        document.getElementById('deviceSelectText').textContent = this.textContent;
+        document.getElementById('deviceSelectText').style.color = '#1A1A2E';
+      });
+    });
+
+    // ── 국가별 국기 아이콘 URL (항상 flagcdn 기준) ──
+    var COUNTRY_FLAG_MAP = {
+      '일본':'https://cdn.jsdelivr.net/gh/HatScripts/circle-flags@latest/flags/jp.svg', '태국':'https://cdn.jsdelivr.net/gh/HatScripts/circle-flags@latest/flags/th.svg',
+      '베트남':'https://cdn.jsdelivr.net/gh/HatScripts/circle-flags@latest/flags/vn.svg', '홍콩':'https://cdn.jsdelivr.net/gh/HatScripts/circle-flags@latest/flags/hk.svg',
+      '싱가포르':'https://cdn.jsdelivr.net/gh/HatScripts/circle-flags@latest/flags/sg.svg', '대만':'https://cdn.jsdelivr.net/gh/HatScripts/circle-flags@latest/flags/tw.svg',
+      '마카오':'https://cdn.jsdelivr.net/gh/HatScripts/circle-flags@latest/flags/mo.svg', '필리핀':'https://cdn.jsdelivr.net/gh/HatScripts/circle-flags@latest/flags/ph.svg',
+      '말레이시아':'https://cdn.jsdelivr.net/gh/HatScripts/circle-flags@latest/flags/my.svg', '인도네시아':'https://cdn.jsdelivr.net/gh/HatScripts/circle-flags@latest/flags/id.svg'
+    };
+    function getCountryFlag(name) {
+      return COUNTRY_FLAG_MAP[name] || 'https://cdn.jsdelivr.net/gh/HatScripts/circle-flags@latest/flags/un.svg';
+    }
+
+    // ── 최근 검색 관리 ──
+    var RECENT_KEY = 'recentSearches';
+    function getRecents() {
+      try { return JSON.parse(localStorage.getItem(RECENT_KEY)) || []; } catch(e) { return []; }
+    }
+    function saveRecent(name) {
+      var list = getRecents().filter(function(r) { return r.name !== name; });
+      list.unshift({ name: name });
+      if (list.length > 5) list = list.slice(0, 5);
+      localStorage.setItem(RECENT_KEY, JSON.stringify(list));
+      renderRecents();
+      renderRecoCards();
+    }
+    function removeRecent(name) {
+      var list = getRecents().filter(function(r) { return r.name !== name; });
+      localStorage.setItem(RECENT_KEY, JSON.stringify(list));
+      renderRecents();
+    }
+    function renderRecents() {
+      var list = getRecents();
+      var container = document.getElementById('recentSearchList');
+      var clearAllBtn = document.getElementById('recentClearAll');
+      if (list.length === 0) {
+        container.innerHTML = '<div class="search-empty"><span>최근 검색한 여행지가 없어요</span></div>';
+        clearAllBtn.style.display = 'none';
+        return;
+      }
+      clearAllBtn.style.display = 'block';
+      container.innerHTML = list.map(function(r) {
+        var flagSrc = getCountryFlag(r.name);
+        return '<div class="search-recent-item" data-name="' + r.name + '">' +
+          '<div class="search-recent-flag"><img src="' + flagSrc + '"/></div>' +
+          '<span class="search-recent-name">' + r.name + '</span>' +
+          '<button class="search-recent-del" data-name="' + r.name + '">×</button>' +
+        '</div>';
+      }).join('');
+      // 아이템 클릭
+      container.querySelectorAll('.search-recent-item').forEach(function(el) {
+        el.addEventListener('click', function(e) {
+          if (e.target.classList.contains('search-recent-del')) return;
+          // 검색 패널은 닫지 않고 국가 상세를 그 위에 표시 (뒤로가기 시 복귀)
+          openCountryDetail(this.dataset.name);
+        });
+      });
+      // 개별 삭제
+      container.querySelectorAll('.search-recent-del').forEach(function(btn) {
+        btn.addEventListener('click', function(e) {
+          e.stopPropagation();
+          removeRecent(this.dataset.name);
+        });
+      });
+    }
+    // 전체 삭제
+    document.getElementById('recentClearAll').addEventListener('click', function() {
+      localStorage.removeItem(RECENT_KEY);
+      renderRecents();
+    });
+    // 패널 열릴 때마다 최근 검색 갱신
+    renderRecents();
+
+    // ── 추천 이심 카드 (알고리즘) ──
+    var RECO_PRODUCTS = {
+      '일본': [
+        { name: '완전 무제한', days: '7일', price: '9,900원', badge1: '무제한', badge2: '즉시개통' },
+        { name: '매일 5GB', days: '10일', price: '12,500원', badge1: '고속LTE', badge2: '즉시개통' },
+        { name: '매일 3GB', days: '5일', price: '6,800원', badge1: '3GB/일', badge2: '자동연장' },
+        { name: '매일 1GB', days: '15일', price: '14,200원', badge1: '1GB/일', badge2: '즉시개통' },
+        { name: '주간 무제한', days: '7일', price: '11,000원', badge1: '무제한', badge2: '자동연장' },
+      ],
+      '홍콩': [
+        { name: '완전 무제한', days: '5일', price: '8,500원', badge1: '무제한', badge2: '즉시개통' },
+        { name: '매일 2GB', days: '7일', price: '9,200원', badge1: '2GB/일', badge2: '즉시개통' },
+        { name: '매일 5GB', days: '10일', price: '13,000원', badge1: '고속LTE', badge2: '자동연장' },
+        { name: '3일 무제한', days: '3일', price: '5,500원', badge1: '무제한', badge2: '즉시개통' },
+        { name: '매일 1GB', days: '10일', price: '8,000원', badge1: '1GB/일', badge2: '자동연장' },
+      ],
+      '태국': [
+        { name: '완전 무제한', days: '7일', price: '8,900원', badge1: '무제한', badge2: '즉시개통' },
+        { name: '매일 3GB', days: '10일', price: '10,500원', badge1: '3GB/일', badge2: '자동연장' },
+        { name: '매일 5GB', days: '7일', price: '11,200원', badge1: '고속LTE', badge2: '즉시개통' },
+        { name: '5일 무제한', days: '5일', price: '7,400원', badge1: '무제한', badge2: '즉시개통' },
+        { name: '매일 2GB', days: '15일', price: '14,800원', badge1: '2GB/일', badge2: '자동연장' },
+      ],
+      '베트남': [
+        { name: '완전 무제한', days: '7일', price: '9,200원', badge1: '무제한', badge2: '즉시개통' },
+        { name: '매일 2GB', days: '10일', price: '10,000원', badge1: '2GB/일', badge2: '즉시개통' },
+        { name: '매일 5GB', days: '5일', price: '8,600원', badge1: '고속LTE', badge2: '자동연장' },
+        { name: '10일 무제한', days: '10일', price: '13,500원', badge1: '무제한', badge2: '즉시개통' },
+        { name: '매일 1GB', days: '7일', price: '7,000원', badge1: '1GB/일', badge2: '자동연장' },
+      ],
+      '싱가포르': [
+        { name: '완전 무제한', days: '5일', price: '10,500원', badge1: '무제한', badge2: '즉시개통' },
+        { name: '매일 3GB', days: '7일', price: '11,800원', badge1: '3GB/일', badge2: '즉시개통' },
+        { name: '매일 5GB', days: '10일', price: '15,000원', badge1: '고속LTE', badge2: '자동연장' },
+        { name: '3일 무제한', days: '3일', price: '6,500원', badge1: '무제한', badge2: '즉시개통' },
+        { name: '매일 2GB', days: '7일', price: '10,200원', badge1: '2GB/일', badge2: '자동연장' },
+      ],
+      '대만': [
+        { name: '완전 무제한', days: '7일', price: '9,800원', badge1: '무제한', badge2: '즉시개통' },
+        { name: '매일 3GB', days: '10일', price: '11,200원', badge1: '3GB/일', badge2: '자동연장' },
+        { name: '매일 5GB', days: '5일', price: '9,000원', badge1: '고속LTE', badge2: '즉시개통' },
+        { name: '5일 무제한', days: '5일', price: '7,800원', badge1: '무제한', badge2: '즉시개통' },
+        { name: '매일 1GB', days: '15일', price: '12,500원', badge1: '1GB/일', badge2: '자동연장' },
+      ],
+      '마카오': [
+        { name: '완전 무제한', days: '3일', price: '7,200원', badge1: '무제한', badge2: '즉시개통' },
+        { name: '매일 2GB', days: '5일', price: '8,500원', badge1: '2GB/일', badge2: '즉시개통' },
+        { name: '매일 5GB', days: '7일', price: '12,000원', badge1: '고속LTE', badge2: '자동연장' },
+        { name: '3일 무제한', days: '3일', price: '6,000원', badge1: '무제한', badge2: '즉시개통' },
+        { name: '매일 1GB', days: '7일', price: '7,500원', badge1: '1GB/일', badge2: '자동연장' },
+      ],
+      '필리핀': [
+        { name: '완전 무제한', days: '7일', price: '8,800원', badge1: '무제한', badge2: '즉시개통' },
+        { name: '매일 3GB', days: '10일', price: '10,200원', badge1: '3GB/일', badge2: '자동연장' },
+        { name: '매일 5GB', days: '7일', price: '11,500원', badge1: '고속LTE', badge2: '즉시개통' },
+        { name: '5일 무제한', days: '5일', price: '7,600원', badge1: '무제한', badge2: '즉시개통' },
+        { name: '매일 2GB', days: '10일', price: '9,800원', badge1: '2GB/일', badge2: '자동연장' },
+      ],
+      '말레이시아': [
+        { name: '완전 무제한', days: '7일', price: '8,600원', badge1: '무제한', badge2: '즉시개통' },
+        { name: '매일 2GB', days: '10일', price: '9,500원', badge1: '2GB/일', badge2: '즉시개통' },
+        { name: '매일 5GB', days: '5일', price: '8,200원', badge1: '고속LTE', badge2: '자동연장' },
+        { name: '10일 무제한', days: '10일', price: '12,800원', badge1: '무제한', badge2: '즉시개통' },
+        { name: '매일 1GB', days: '7일', price: '6,800원', badge1: '1GB/일', badge2: '자동연장' },
+      ],
+      '인도네시아': [
+        { name: '완전 무제한', days: '7일', price: '8,400원', badge1: '무제한', badge2: '즉시개통' },
+        { name: '매일 3GB', days: '10일', price: '10,800원', badge1: '3GB/일', badge2: '자동연장' },
+        { name: '매일 5GB', days: '7일', price: '11,000원', badge1: '고속LTE', badge2: '즉시개통' },
+        { name: '5일 무제한', days: '5일', price: '7,200원', badge1: '무제한', badge2: '즉시개통' },
+        { name: '매일 2GB', days: '10일', price: '9,200원', badge1: '2GB/일', badge2: '자동연장' },
+      ],
+    };
+
+    var SKELETON_CARD = '<div class="list-card list-card--skeleton">' +
+      '<div class="list-card__logo skel"></div>' +
+      '<div class="list-card__info">' +
+        '<div class="skel skel--name"></div>' +
+        '<div class="skel skel--days"></div>' +
+        '<div class="skel-badges"><div class="skel skel--badge"></div><div class="skel skel--badge"></div></div>' +
+      '</div>' +
+    '</div>';
+
+    function renderRecoCards() {
+      var container = document.getElementById('recoListCards');
+      if (!container) return;
+      container.innerHTML = SKELETON_CARD + SKELETON_CARD + SKELETON_CARD;
+      var recents = getRecents().map(function(r) { return r.name; });
+      var pool = [];
+      recents.forEach(function(name) {
+        var products = RECO_PRODUCTS[name];
+        if (products) {
+          products.forEach(function(p) { pool.push({ country: name, product: p }); });
+        }
+      });
+      if (pool.length === 0) {
+        (RECO_PRODUCTS['일본'] || []).forEach(function(p) { pool.push({ country: '일본', product: p }); });
+      }
+      var shuffled = pool.slice().sort(function() { return Math.random() - 0.5; });
+      var picked = shuffled.slice(0, 3);
+      setTimeout(function() {
+        container.innerHTML = picked.map(function(item) {
+          var flagUrl = getCountryFlag(item.country);
+          return '<div class="list-card list-card--fade-in">' +
+            '<div class="list-card__logo"><img src="' + flagUrl + '" alt="' + item.country + '"/></div>' +
+            '<div class="list-card__info">' +
+              '<p class="list-card__name">' + item.country + ' · ' + item.product.name + '</p>' +
+              '<p class="list-card__days">' + item.product.price + '</p>' +
+              '<div class="list-card__badges">' +
+                '<span class="badge badge--gray">' + item.product.days + '</span>' +
+              '</div>' +
+            '</div>' +
+          '</div>';
+        }).join('');
+      }, 2000);
+    }
+    renderRecoCards();
+
+    // 국가 검색 기능
+    var countries = [
+      { name: '일본', img: 'https://cdn.jsdelivr.net/gh/HatScripts/circle-flags@latest/flags/jp.svg' },
+      { name: '태국', img: 'https://cdn.jsdelivr.net/gh/HatScripts/circle-flags@latest/flags/th.svg' },
+      { name: '베트남', img: 'https://cdn.jsdelivr.net/gh/HatScripts/circle-flags@latest/flags/vn.svg' },
+      { name: '홍콩', img: 'https://cdn.jsdelivr.net/gh/HatScripts/circle-flags@latest/flags/hk.svg' },
+    ];
+    var searchInput      = document.getElementById('countrySearchInput');
+    var searchResults    = document.getElementById('searchResults');
+    var searchDefault    = document.getElementById('searchDefault');
+    var searchResultList = document.getElementById('searchResultList');
+    var searchClearBtn   = document.getElementById('searchClearBtn');
+    var spTabs           = document.getElementById('spTabs');
+
+    // ── 탭 전환 ──
+    var spContentPopular = document.getElementById('spContentPopular');
+    var spContentStore   = document.getElementById('spContentStore');
+
+    var spTabContent = document.getElementById('spTabContent');
+
+    document.querySelectorAll('.sp-tab').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        document.querySelectorAll('.sp-tab').forEach(function(b){ b.classList.remove('sp-tab--active'); });
+        btn.classList.add('sp-tab--active');
+        var tab = btn.dataset.tab;
+        if (tab === 'store') {
+          spTabContent.classList.add('sp-tab-content--store');
+        } else {
+          spTabContent.classList.remove('sp-tab-content--store');
+        }
+      });
+    });
+
+    // 스토어 탭 국가 클릭 → 국가 상세 (검색 패널 유지)
+    document.querySelectorAll('#spContentStore .store-country-item').forEach(function(el) {
+      el.addEventListener('click', function() {
+        openCountryDetail(el.dataset.name);
+      });
+    });
+
+    // ── 검색 입력 ──
+    searchInput.addEventListener('input', function() {
+      var val = this.value.trim();
+      if (val === '') {
+        searchResults.style.display = 'none';
+        searchDefault.style.display = 'block';
+        searchClearBtn.style.display = 'none';
+        spTabs.style.display = 'flex';
+      } else {
+        searchClearBtn.style.display = 'flex';
+        spTabs.style.display = 'none';
+        var filtered = countries.filter(function(c) { return c.name.includes(val); });
+        searchResultList.innerHTML = filtered.map(function(c) {
+          return '<div class="search-result-item" data-name="' + c.name + '">' +
+            '<div class="search-result-flag"><img src="' + c.img + '"/></div>' +
+            '<span class="search-result-name">' + c.name + '</span>' +
+            '</div>';
+        }).join('');
+        searchResultList.querySelectorAll('.search-result-item').forEach(function(el) {
+          el.addEventListener('click', function() {
+            var country = countries.find(function(c) { return c.name === el.dataset.name; });
+            if (country) saveRecent(country.name);
+            // 검색 패널은 닫지 않고 국가 상세를 그 위에 표시 (뒤로가기 시 복귀)
+            openCountryDetail(el.dataset.name);
+          });
+        });
+        searchResults.style.display = 'block';
+        searchDefault.style.display = 'none';
+      }
+    });
+
+    searchClearBtn.addEventListener('click', function() {
+      searchInput.value = '';
+      searchInput.dispatchEvent(new Event('input'));
+      searchInput.focus();
+    });
+
+    // 스토어 탭 국가 클릭 → 최근 검색 저장 + 상세 열기
+    var flagMap = {
+      '일본':'https://cdn.jsdelivr.net/gh/HatScripts/circle-flags@latest/flags/jp.svg', '태국':'https://cdn.jsdelivr.net/gh/HatScripts/circle-flags@latest/flags/th.svg',
+      '베트남':'https://cdn.jsdelivr.net/gh/HatScripts/circle-flags@latest/flags/vn.svg', '홍콩':'https://cdn.jsdelivr.net/gh/HatScripts/circle-flags@latest/flags/hk.svg',
+      '싱가포르':'https://cdn.jsdelivr.net/gh/HatScripts/circle-flags@latest/flags/sg.svg', '대만':'https://cdn.jsdelivr.net/gh/HatScripts/circle-flags@latest/flags/tw.svg',
+      '마카오':'https://cdn.jsdelivr.net/gh/HatScripts/circle-flags@latest/flags/mo.svg', '필리핀':'https://cdn.jsdelivr.net/gh/HatScripts/circle-flags@latest/flags/ph.svg',
+      '말레이시아':'https://cdn.jsdelivr.net/gh/HatScripts/circle-flags@latest/flags/my.svg', '인도네시아':'https://cdn.jsdelivr.net/gh/HatScripts/circle-flags@latest/flags/id.svg'
+    };
+    document.querySelectorAll('#spContentStore .store-country-item[data-name]').forEach(function(el) {
+      el.addEventListener('click', function() {
+        var name = this.dataset.name;
+        saveRecent(name);
+        openCountryDetail(name);
+      });
+    });
+  })();
+</script>
+<script>
+  (function () {
+    var track   = document.getElementById('bannerTrack');
+    var REAL    = 2;       // 실제 슬라이드 수
+    var current = 0;       // 0~4 (실제 인덱스)
+    var pos     = 0;       // 트랙 현재 위치 (0~5, 5번은 복제)
+    var startX  = 0;
+    var isDrag  = false;
+    var timer;
+
+    function slideTo(idx, animate) {
+      track.style.transition = animate === false
+        ? 'none'
+        : 'transform 0.45s cubic-bezier(0.4,0,0.2,1)';
+      track.style.transform = 'translateX(-' + (idx * 100) + '%)';
+    }
+
+    function updatePager() {
+      document.getElementById('bannerCurrent').textContent = current + 1;
+    }
+
+    function next() {
+      pos++;
+      slideTo(pos, true);
+      if (pos === REAL) {
+        // 복제 슬라이드(5번) 표시 후 → 실제 0번으로 순간이동
+        current = 0;
+      } else {
+        current = pos;
+      }
+      updatePager();
+    }
+
+    // 트랜지션 끝나면 복제 위치에서 실제 위치로 순간이동
+    track.addEventListener('transitionend', function () {
+      if (pos === REAL) {
+        pos = 0;
+        slideTo(0, false);
+      }
+    });
+
+    function startTimer() { timer = setInterval(next, 3000); }
+    function resetTimer()  { clearInterval(timer); startTimer(); }
+
+    // 터치
+    track.addEventListener('touchstart', function (e) {
+      startX = e.touches[0].clientX;
+      isDrag = true;
+      clearInterval(timer);
+    }, { passive: true });
+
+    track.addEventListener('touchend', function (e) {
+      if (!isDrag) return;
+      var dx = e.changedTouches[0].clientX - startX;
+      if (dx < -30) next();
+      isDrag = false;
+      resetTimer();
+    });
+
+    // 마우스 드래그
+    track.addEventListener('mousedown', function (e) {
+      startX = e.clientX;
+      isDrag = true;
+      clearInterval(timer);
+    });
+    window.addEventListener('mouseup', function (e) {
+      if (!isDrag) return;
+      var dx = e.clientX - startX;
+      if (dx < -30) next();
+      isDrag = false;
+      resetTimer();
+    });
+
+    slideTo(0, false);
+    updatePager();
+    startTimer();
+  })();
+</script>
+</body>
+</html>
